@@ -3,302 +3,207 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tafsir Sheet</title>
+<title>First-run walkthrough</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=Scheherazade+New:wght@400&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* Pulled from lib/theme/app_theme.dart (light mode) */
-    --warm-bg:#F9F3E8;
-    --surface:#FFFFFF;        /* context.surface  — today */
-    --surface2:#F0E8D4;       /* context.surface2 */
-    --border:#D4C090;
-    --text:#1A1208;
-    --text2:#2A1E0E;
-    --text-dim:#9A8060;
-    --arabic:#1A0E00;
-    --gold:#CBA830;
-    --gold-dim:#B8972A;
-    --gold-faint:#F5E8C0;
-
-    /* proposed sheet surface */
-    --sheet:#FBF7EE;
+    /* lib/theme/app_theme.dart — light mode */
+    --warm-bg:#F9F3E8; --surface:#FFFFFF; --surface2:#F0E8D4;
+    --border:#D4C090; --text:#1A1208; --text2:#2A1E0E; --text-dim:#9A8060;
+    --arabic:#1A0E00; --gold:#CBA830; --gold-dim:#B8972A; --gold-faint:#F5E8C0;
+    --deep:#2A1E08;
   }
   *{box-sizing:border-box}
   body{
-    margin:0;
-    padding:28px 16px 48px;
-    background:var(--warm-bg);
-    color:var(--text);
-    font-family:"Noto Serif",Georgia,serif;
-    -webkit-font-smoothing:antialiased;
+    margin:0;padding:26px 16px 48px;background:var(--warm-bg);color:var(--text);
+    font-family:"Noto Serif",Georgia,serif;-webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:1040px;margin:0 auto}
-  h1{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
-  .sub{font-size:13px;color:var(--text-dim);margin:0 0 26px;line-height:1.6;font-family:system-ui,sans-serif}
-  .row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start;justify-content:center}
-  .col{flex:1 1 320px;max-width:380px;min-width:300px}
-  .label{
-    font-family:system-ui,sans-serif;font-size:10px;letter-spacing:1.6px;
-    text-transform:uppercase;color:var(--gold-dim);margin:0 0 9px;font-weight:700;
-  }
+  .wrap{max-width:1100px;margin:0 auto}
+  h1{font-size:19px;margin:0 0 5px;letter-spacing:-.01em}
+  .sub{font-size:13px;color:var(--text-dim);margin:0 0 26px;line-height:1.6;font-family:system-ui,sans-serif;max-width:70ch}
+  .row{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+  .col{flex:1 1 300px;max-width:340px;min-width:286px}
+  .label{font-family:system-ui,sans-serif;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;
+    color:var(--gold-dim);margin:0 0 9px;font-weight:700}
   .label span{color:var(--text-dim);font-weight:400;letter-spacing:.3px;text-transform:none;font-size:11px}
-
-  /* ---------- phone ---------- */
-  .phone{
-    border:1px solid var(--border);border-radius:22px;overflow:hidden;
-    background:var(--warm-bg);box-shadow:0 2px 10px rgba(203,168,48,.10),0 1px 4px rgba(0,0,0,.05);
-  }
-  /* verse card behind the sheet */
-  .verse-card{padding:12px 14px 16px;background:var(--warm-bg);position:relative}
-  .dimmed .verse-card{filter:grayscale(.35) brightness(.82)}
-  .verse-top{display:flex;align-items:center;gap:9px;margin-bottom:8px}
-  .vnum{
-    width:25px;height:25px;border-radius:50%;display:grid;place-items:center;
-    background:var(--surface2);border:1px solid var(--border);
-    font-family:system-ui,sans-serif;font-size:10px;color:var(--text2);
-  }
-  .vref{font-family:system-ui,sans-serif;font-size:12px;color:var(--text-dim);flex:1}
-  .ibtn{
-    width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
-    border:1px solid transparent;color:var(--gold-dim);background:none;
-  }
-  .ibtn.on{border-color:var(--gold);background:#FFF;color:var(--gold-dim)}
-  .ibtn svg{width:14px;height:14px;display:block}
-  .ar{
-    font-family:"Scheherazade New",serif;direction:rtl;text-align:right;
-    color:var(--arabic);font-size:21px;line-height:2.0;
-  }
-
-  /* ---------- sheet ---------- */
-  .sheet{
-    background:var(--surface);border-top:1px solid var(--border);
-    border-radius:20px 20px 0 0;margin-top:-10px;position:relative;
-    box-shadow:0 -8px 30px rgba(0,0,0,.13);
-  }
-  .sheet.warm{background:var(--sheet)}
-  .handle{width:36px;height:4px;border-radius:2px;background:var(--border);margin:10px auto 0}
-  .head{display:flex;align-items:flex-start;padding:12px 10px 12px 16px;gap:8px}
-  .eyebrow{font-family:system-ui,sans-serif;font-size:7.5px;letter-spacing:2px;color:var(--gold-dim);font-weight:700}
-  .title{font-size:18px;font-weight:700;margin-top:3px;color:var(--text)}
-  .x{
-    width:30px;height:30px;border-radius:50%;border:1px solid var(--border);
-    background:var(--surface);color:var(--text-dim);display:grid;place-items:center;flex:none;
-  }
-  .x svg{width:12px;height:12px}
-  .langbar{
-    background:var(--surface2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
-    padding:10px 16px;
-  }
-  .pill{
-    display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;
-    border-radius:18px;background:var(--surface);border:1px solid rgba(203,168,48,.55);
-    font-family:system-ui,sans-serif;font-size:12.5px;font-weight:600;color:var(--text2);
-  }
-  .seg{display:inline-flex;border-radius:18px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-  .seg b,.seg i{
-    font-family:system-ui,sans-serif;font-size:12.5px;font-style:normal;font-weight:600;
-    padding:8px 15px;color:var(--text-dim);
-  }
-  .seg b{background:var(--gold-faint);color:var(--text2)}
-  .body{padding:14px 16px 16px}
-  .arbox{
-    border:1px solid var(--border);border-radius:12px;background:var(--surface2);
-    padding:11px 13px;margin-bottom:14px;
-  }
-  .arbox .ar{font-size:19px;line-height:1.95}
-  .tash{font-family:system-ui,sans-serif;font-size:7.5px;letter-spacing:2px;color:var(--gold-dim);font-weight:700;margin-bottom:7px}
-  .txt{font-size:14.5px;line-height:1.78;color:var(--text)}
-  .txt em{font-style:normal;color:var(--gold-dim)}
-  .src{
-    border-top:1px solid var(--border);margin-top:14px;padding-top:11px;
-    font-family:system-ui,sans-serif;font-size:10.5px;color:var(--text-dim);text-align:center;
-  }
-  .nav{display:flex;gap:11px;padding:0 16px 16px}
-  .nav div{
-    flex:1;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--border);
-    font-family:system-ui,sans-serif;font-size:13px;font-weight:700;color:var(--text2);background:var(--surface);
-  }
-  .nav .next{background:var(--gold-faint);border-color:var(--gold)}
-
-  /* the new action row inside the sheet */
-  .actions{display:flex;gap:9px;margin:-4px 0 14px}
-  .act{
-    display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:18px;
-    border:1px solid var(--border);background:var(--surface);
-    font-family:system-ui,sans-serif;font-size:12.5px;font-weight:600;color:var(--text2);
-  }
-  .act.primary{background:var(--gold-faint);border-color:var(--gold)}
-  .act svg{width:13px;height:13px;color:var(--gold-dim)}
-
-  .note{
-    font-family:system-ui,sans-serif;font-size:12px;color:var(--text-dim);
-    line-height:1.65;margin:11px 2px 0;
-  }
+  .note{font-family:system-ui,sans-serif;font-size:12px;color:var(--text-dim);line-height:1.65;margin:11px 2px 0}
   .note b{color:var(--text2)}
 
-  /* ---------- colour options ---------- */
-  .opts{margin-top:38px}
-  .swatches{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
-  .sw{flex:1 1 150px;max-width:210px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#fff}
-  .sw .chip{height:68px;display:grid;place-items:center}
-  .sw .chip .mini{
-    font-family:"Scheherazade New",serif;font-size:17px;color:var(--arabic);direction:rtl;
-  }
-  .sw .meta{padding:9px 11px;font-family:system-ui,sans-serif;border-top:1px solid var(--border)}
-  .sw .meta b{display:block;font-size:12.5px;color:var(--text2)}
-  .sw .meta span{font-size:11px;color:var(--text-dim)}
-  .sw.pick{border-color:var(--gold);box-shadow:0 0 0 2px rgba(203,168,48,.25)}
-  .tag{
-    display:inline-block;margin-left:6px;font-size:9px;letter-spacing:1px;text-transform:uppercase;
-    color:var(--gold-dim);font-weight:700;
-  }
-  @media (max-width:720px){ .row{gap:22px} }
+  /* ---------- verse card ---------- */
+  .phone{border:1px solid var(--border);border-radius:20px;overflow:hidden;background:var(--warm-bg);
+    box-shadow:0 2px 10px rgba(203,168,48,.10),0 1px 4px rgba(0,0,0,.05);position:relative}
+  .card{padding:12px 13px 15px;background:var(--warm-bg)}
+  .vrow{display:flex;align-items:center;gap:8px;margin-bottom:9px;position:relative}
+  .vnum{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);
+    border:1px solid var(--border);font-family:system-ui,sans-serif;font-size:10px;color:var(--text2)}
+  .vref{font-family:system-ui,sans-serif;font-size:11.5px;color:var(--text-dim);flex:1}
+  .btn{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;position:relative}
+  .btn.tafsir{background:rgba(245,232,192,.5);border:1px solid var(--gold);color:var(--gold)}
+  .btn.play{background:var(--surface);border:1px solid var(--border);color:var(--text-dim)}
+  .btn.more{color:var(--text-dim)}
+  .btn svg{width:13px;height:13px;display:block}
+  .btn.more svg{width:16px;height:16px}
+  .ar{font-family:"Scheherazade New",serif;direction:rtl;text-align:right;color:var(--arabic);
+    font-size:19px;line-height:2.0}
+  .tr{font-size:12.5px;color:var(--text-dim);line-height:1.6;margin-top:7px;font-family:system-ui,sans-serif}
+
+  /* ---------- A: coach marks ---------- */
+  .scrim{position:absolute;inset:0;background:rgba(26,18,8,.62);z-index:5}
+  .spot{position:absolute;border-radius:50%;z-index:6;
+    box-shadow:0 0 0 4px rgba(203,168,48,.55),0 0 0 2000px rgba(26,18,8,.62)}
+  .callout{position:absolute;z-index:7;background:var(--surface);border:1px solid var(--gold);
+    border-radius:14px;padding:11px 13px;width:205px;box-shadow:0 8px 24px rgba(0,0,0,.26)}
+  .callout .ct{font-family:system-ui,sans-serif;font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px;
+    display:flex;align-items:center;gap:6px}
+  .callout .ct svg{width:13px;height:13px;color:var(--gold-dim)}
+  .callout .cb{font-family:system-ui,sans-serif;font-size:11.5px;color:var(--text-dim);line-height:1.55}
+  .callout .cf{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+  .dots{display:flex;gap:4px}
+  .dots i{width:5px;height:5px;border-radius:50%;background:var(--border)}
+  .dots i.on{background:var(--gold);width:14px;border-radius:3px}
+  .cta{font-family:system-ui,sans-serif;font-size:11.5px;font-weight:700;color:var(--deep);
+    background:var(--gold-faint);border:1px solid var(--gold);border-radius:14px;padding:5px 12px}
+  .tip-arrow{position:absolute;width:11px;height:11px;background:var(--surface);
+    border-left:1px solid var(--gold);border-top:1px solid var(--gold);transform:rotate(45deg);z-index:8}
+
+  /* ---------- B: labels shown ---------- */
+  .pill-btn{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:14px;
+    font-family:system-ui,sans-serif;font-size:11.5px;font-weight:600;flex:none}
+  .pill-btn.tafsir{background:rgba(245,232,192,.5);border:1px solid var(--gold);color:var(--gold-dim)}
+  .pill-btn.play{background:var(--surface);border:1px solid var(--border);color:var(--text2)}
+  .pill-btn svg{width:12px;height:12px}
+
+  /* ---------- C: one-time tooltips ---------- */
+  .tip{position:absolute;z-index:7;background:var(--deep);color:#F5EDD8;border-radius:10px;
+    padding:7px 10px;font-family:system-ui,sans-serif;font-size:11.5px;font-weight:600;white-space:nowrap;
+    box-shadow:0 6px 18px rgba(0,0,0,.3)}
+  .tip:after{content:"";position:absolute;bottom:-5px;left:50%;margin-left:-5px;width:10px;height:10px;
+    background:var(--deep);transform:rotate(45deg)}
+  .dismiss{position:absolute;left:0;right:0;bottom:9px;text-align:center;z-index:7;
+    font-family:system-ui,sans-serif;font-size:11px;color:var(--text-dim)}
+
+  .legend{margin-top:34px;padding:15px 17px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+  .legend h2{font-size:13px;margin:0 0 9px;font-family:system-ui,sans-serif;letter-spacing:.2px}
+  .legend p{font-family:system-ui,sans-serif;font-size:12.5px;color:var(--text-dim);line-height:1.7;margin:0 0 7px}
+  .legend code{background:var(--surface2);border-radius:4px;padding:1px 5px;font-size:11.5px;color:var(--text2)}
+  .legend b{color:var(--text2)}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Tafsir sheet — proposed changes</h1>
+  <h1>First-run walkthrough — labelling the verse buttons</h1>
   <p class="sub">
-    Left is the sheet as it behaves today. Right is the proposal: the full verse always shown,
-    the play and tafsir controls moved into the sheet, and a slightly warmer surface.
+    A new user sees two unlabelled circles. Three ways to tell them the book opens the tafsir
+    and the triangle plays the recitation. Nothing is in the app yet — pick one.
   </p>
 
   <div class="row">
 
-    <!-- ============ NOW ============ -->
+    <!-- ============ A — COACH MARKS ============ -->
     <div class="col">
-      <p class="label">Now <span>— white sheet, no controls</span></p>
-      <div class="phone dimmed">
-        <div class="verse-card">
-          <div class="verse-top">
-            <div class="vnum">4</div>
-            <div class="vref">12:4</div>
-            <div class="ibtn on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-            <div class="ibtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
-            <div class="ibtn"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
+      <p class="label">A — Coach marks <span>· 2 steps, first launch</span></p>
+      <div class="phone" style="height:300px">
+        <div class="card">
+          <div class="vrow">
+            <div class="vnum">4</div><div class="vref">12:4</div>
+            <div class="btn tafsir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <div class="btn play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+            <div class="btn more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
           </div>
-          <div class="ar">إِذْ قَالَ يُوسُفُ لِأَبِيهِ يَـٰٓأَبَتِ إِنِّى رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا وَٱلشَّمْسَ وَٱلْقَمَرَ رَأَيْتُهُمْ لِى سَـٰجِدِينَ</div>
+          <div class="ar">إِذْ قَالَ يُوسُفُ لِأَبِيهِ يَـٰٓأَبَتِ إِنِّى رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا</div>
         </div>
-
-        <div class="sheet">
-          <div class="handle"></div>
-          <div class="head">
-            <div style="flex:1">
-              <div class="eyebrow">TAFSIR</div>
-              <div class="title">Yusuf 12:4</div>
-            </div>
-            <div class="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
+        <!-- spotlight on the tafsir button -->
+        <div class="spot" style="width:36px;height:36px;top:12px;right:76px"></div>
+        <div class="tip-arrow" style="top:52px;right:88px"></div>
+        <div class="callout" style="top:58px;right:12px">
+          <div class="ct">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Tafsir
           </div>
-          <div class="langbar"><span class="seg"><b>Roman Urdu</b><i>English</i></span></div>
-          <div class="body">
-            <div class="arbox">
-              <div class="ar">إِذْ قَالَ يُوسُفُ لِأَبِيهِ يَـٰٓأَبَتِ إِنِّى رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا</div>
-            </div>
-            <div class="tash">TASHREEH</div>
-            <div class="txt">
-              Yaad karo jab Yusuf <em>(alaihis salaam)</em> ne apne waalid Ya‘qub
-              <em>(alaihis salaam)</em> se kaha: “Abba jaan, maine khwab mein gyarah
-              sitare dekhe…”
-            </div>
-            <div class="src">Al-Mukhtasar fi Tafsir al-Qur’an al-Karim</div>
-          </div>
-          <div class="nav"><div>‹ 12:3</div><div class="next">12:5 ›</div></div>
+          <div class="cb">Tap to read the explanation of this verse.</div>
+          <div class="cf"><span class="dots"><i class="on"></i><i></i></span><span class="cta">Next</span></div>
         </div>
       </div>
       <p class="note">
-        Two problems: the verse behind goes grey and is cut off, and paging to <b>12:5</b>
-        drops the Arabic box altogether — the code only renders it for the verse you opened.
-        There is also no way to play the verse without closing the sheet.
+        Step 2 moves the spotlight to <b>Play</b> — “Listen to this verse”. Dims the page, so it is
+        unmissable, but it does interrupt. Fires once, on first open of the reader.
       </p>
     </div>
 
-    <!-- ============ PROPOSED ============ -->
+    <!-- ============ B — LABELS AT FIRST ============ -->
     <div class="col">
-      <p class="label">Proposed <span>— full verse + controls</span></p>
-      <div class="phone">
-        <div class="verse-card">
-          <div class="verse-top">
-            <div class="vnum">4</div>
-            <div class="vref">12:4</div>
-            <div class="ibtn on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-            <div class="ibtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
-            <div class="ibtn"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
+      <p class="label">B — Labels at first <span>· no interruption</span></p>
+      <div class="phone" style="height:300px">
+        <div class="card">
+          <div class="vrow">
+            <div class="vnum">4</div><div class="vref">12:4</div>
+            <span class="pill-btn tafsir">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              Tafsir
+            </span>
+            <span class="pill-btn play">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              Play
+            </span>
+            <div class="btn more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
           </div>
-          <div class="ar">إِذْ قَالَ يُوسُفُ لِأَبِيهِ يَـٰٓأَبَتِ إِنِّى رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا وَٱلشَّمْسَ وَٱلْقَمَرَ رَأَيْتُهُمْ لِى سَـٰجِدِينَ</div>
-        </div>
-
-        <div class="sheet warm">
-          <div class="handle"></div>
-          <div class="head">
-            <div style="flex:1">
-              <div class="eyebrow">TAFSIR</div>
-              <div class="title">Yusuf 12:4</div>
-            </div>
-            <div class="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
-          </div>
-          <div class="langbar"><span class="seg"><b>Roman Urdu</b><i>English</i></span></div>
-          <div class="body">
-            <!-- full verse, every verse -->
-            <div class="arbox">
-              <div class="ar">إِذْ قَالَ يُوسُفُ لِأَبِيهِ يَـٰٓأَبَتِ إِنِّى رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا وَٱلشَّمْسَ وَٱلْقَمَرَ رَأَيْتُهُمْ لِى سَـٰجِدِينَ</div>
-            </div>
-            <!-- new -->
-            <div class="actions">
-              <span class="act primary">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                Play verse
-              </span>
-              <span class="act">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                Tafsir
-              </span>
-            </div>
-            <div class="tash">TASHREEH</div>
-            <div class="txt">
-              Aey Rasool ﷺ, main aap ko woh waqt sunata hoon jab Yusuf <em>(alaihis salaam)</em>
-              ne apne waalid Ya‘qub se kaha: “Abbajaan, maine khwab mein gyarah sitare dekhe.
-              Sooraj aur chaand bhi dekhe. Main ne un sab ko apne saamne sajda karte dekha.”
-            </div>
-            <div class="src">Al-Mukhtasar fi Tafsir al-Qur’an al-Karim</div>
-          </div>
-          <div class="nav"><div>‹ 12:3</div><div class="next">12:5 ›</div></div>
+          <div class="ar">إِذْ قَالَ يُوسُفُ لِأَبِيهِ يَـٰٓأَبَتِ إِنِّى رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا</div>
+          <div class="tr">Yaad karo jab Yusuf (alaihis salaam) ne apne waalid se kaha…</div>
         </div>
       </div>
       <p class="note">
-        Full verse, kept when you page between verses. <b>Play</b> starts the recitation without
-        leaving the sheet; <b>Tafsir</b> is the existing toggle, now reachable here too.
-        Surface warmed from pure white so it sits with the page instead of glaring against it.
+        The buttons simply carry their words for the first few sessions, then shrink back to icons.
+        Never interrupts and needs no overlay — but it widens the row, so on narrow phones the
+        verse reference may need to drop.
+      </p>
+    </div>
+
+    <!-- ============ C — ONE-TIME TOOLTIPS ============ -->
+    <div class="col">
+      <p class="label">C — One-time tooltips <span>· both at once</span></p>
+      <div class="phone" style="height:300px">
+        <div class="card">
+          <div class="vrow">
+            <div class="vnum">4</div><div class="vref">12:4</div>
+            <div class="btn tafsir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <div class="btn play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+            <div class="btn more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
+          </div>
+          <div class="ar">إِذْ قَالَ يُوسُفُ لِأَبِيهِ يَـٰٓأَبَتِ إِنِّى رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا</div>
+          <div class="tr">Yaad karo jab Yusuf (alaihis salaam) ne apne waalid se kaha…</div>
+        </div>
+        <div class="tip" style="top:54px;right:62px">Tafsir</div>
+        <div class="tip" style="top:88px;right:30px">Play verse</div>
+        <div class="dismiss">tap anywhere to dismiss</div>
+      </div>
+      <p class="note">
+        Both labels float above their buttons on first open and fade after a few seconds or on
+        any tap. Lightest to build, least intrusive — but easiest to miss if the user is
+        already scrolling.
       </p>
     </div>
   </div>
 
-  <!-- ============ COLOUR ============ -->
-  <div class="opts">
-    <p class="label">Sheet colour <span>— “slightly different”, pick one</span></p>
-    <div class="swatches">
-      <div class="sw">
-        <div class="chip" style="background:#FFFFFF"><span class="mini">تَفْسِير</span></div>
-        <div class="meta"><b>#FFFFFF</b><span>today — pure white</span></div>
-      </div>
-      <div class="sw">
-        <div class="chip" style="background:#FDFBF6"><span class="mini">تَفْسِير</span></div>
-        <div class="meta"><b>#FDFBF6</b><span>a touch warm</span></div>
-      </div>
-      <div class="sw pick">
-        <div class="chip" style="background:#FBF7EE"><span class="mini">تَفْسِير</span></div>
-        <div class="meta"><b>#FBF7EE</b><span>warm paper<span class="tag">shown</span></span></div>
-      </div>
-      <div class="sw">
-        <div class="chip" style="background:#F7F1E3"><span class="mini">تَفْسِير</span></div>
-        <div class="meta"><b>#F7F1E3</b><span>closer to the page</span></div>
-      </div>
-    </div>
-    <p class="note">
-      The page behind is <b>#F9F3E8</b> and the inner boxes are <b>#F0E8D4</b>, so pure white is the
-      only cool surface in the whole screen — that is most likely what looked off.
-      Nothing here is committed to the app yet.
+  <div class="legend">
+    <h2>What implementing any of these involves</h2>
+    <p>
+      <b>Where:</b> the row sits in <code>lib/screens/reader_screen.dart</code> around line 885
+      (tafsir) and 912 (play).
+    </p>
+    <p>
+      <b>Remembering it:</b> same pattern as <code>permissions_onboarding.dart</code> — a
+      <code>SharedPreferences</code> bool, so it fires once and never again.
+    </p>
+    <p>
+      <b>Wording:</b> new strings go into the <b>6</b> <code>lib/l10n/*.arb</code> files
+      (en, de, es, fr, it, ur), otherwise non-English users get English labels.
+    </p>
+    <p>
+      <b>Worth fixing at the same time:</b> the tafsir button has a <code>Semantics</code> label for
+      screen readers, but the play button has <b>none</b> — and neither has a long-press tooltip.
+      That is a real accessibility gap today, independent of which option you pick.
     </p>
   </div>
 </div>
