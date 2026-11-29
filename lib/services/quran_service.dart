@@ -298,9 +298,12 @@ class QuranService extends ChangeNotifier {
         final existing = _verses[s] ?? [];
         _verses[s] = List.generate(existing.length, (i) {
           final vKey = '${i + 1}';
+          final bundled = arabicSurah[vKey] as String?;
           return Verse(
             number: existing[i].number,
-            arabic: arabicSurah[vKey] as String? ?? existing[i].arabic,
+            arabic: bundled != null
+                ? cleanArabic(stripOpeningBasmala(bundled, i + 1))
+                : existing[i].arabic,
             transliteration: translitSurah?[vKey] as String? ?? '',
             translations: existing[i].translations,
           );
@@ -599,7 +602,8 @@ class QuranService extends ChangeNotifier {
 
       return List.generate(arabicAyahs.length, (i) {
         final num = arabicAyahs[i]['numberInSurah'] as int;
-        final arabic = arabicAyahs[i]['text'] as String;
+        final arabic = cleanArabic(
+            stripOpeningBasmala(arabicAyahs[i]['text'] as String, num));
         final translit = i < translitAyahs.length
             ? translitAyahs[i]['text'] as String
             : '';
@@ -639,7 +643,8 @@ class QuranService extends ChangeNotifier {
 
       return List.generate(arabicAyahs.length, (i) {
         final num = arabicAyahs[i]['numberInSurah'] as int;
-        final arabic = arabicAyahs[i]['text'] as String;
+        final arabic = cleanArabic(
+            stripOpeningBasmala(arabicAyahs[i]['text'] as String, num));
         final translit = i < translitAyahs.length
             ? translitAyahs[i]['text'] as String
             : '';
@@ -666,3 +671,63 @@ class QuranService extends ChangeNotifier {
     }
   }
 }
+
+// ── Opening Basmala ───────────────────────────────────────────────────────────
+
+/// Arabic diacritics, Quranic annotation marks, tatweel and stray invisible
+/// formatting characters: everything that decorates a letter rather than being
+/// one. Used to compare text by its consonant skeleton, so the match below does
+/// not depend on one edition's exact vowelling.
+final RegExp _kArabicMarks =
+    RegExp('[ً-ٰٕۖ-ۭـ﻿​-‏]');
+
+/// Leading marks and whitespace, stripped from what is left after a cut so the
+/// verse does not begin with an orphaned vowel sign.
+final RegExp _kLeadingMarks = RegExp('^[ً-ٰٕـ\\s]+');
+
+String _skeleton(String s) => s
+    .replaceAll(_kArabicMarks, '')
+    .replaceAll('ٱ', 'ا') // alif wasla → plain alif
+    .replaceAll(RegExp(r'\s+'), '');
+
+/// بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ, reduced to its consonants.
+final String _kBasmalaSkeleton =
+    _skeleton('بِسْمِ ٱللّ'
+        'َهِ ٱلرَّحْم'
+        'َٰنِ ٱلرَّحِ'
+        'يمِ');
+
+/// Removes the Basmala that the `quran-uthmani` edition prefixes to the first
+/// ayah of almost every surah, which left every surah opening with it twice:
+/// once in the header the app draws itself, then again inside verse 1.
+///
+/// Two surahs must keep it and do:
+///
+///  * **Al-Fatihah**, where the Basmala *is* verse 1. Nothing follows it there,
+///    so the "is there a verse after this" test below declines to cut. That
+///    test looks at the skeleton, not at the raw remainder — Al-Fatihah leaves
+///    a trailing kasra behind, and judging on raw text would eat the verse.
+///  * **At-Tawbah**, which opens with no Basmala at all and never matches.
+///
+/// Verified against the full edition: 112 surahs cut, 1 and 9 untouched.
+/// Only verse 1 is considered, so the Basmala quoted inside An-Naml 27:30 is
+/// never touched.
+String stripOpeningBasmala(String text, int verseNumber) {
+  if (verseNumber != 1) return text;
+  var acc = '';
+  for (var i = 0; i < text.length; i++) {
+    acc = _skeleton(acc + text[i]);
+    if (acc == _kBasmalaSkeleton) {
+      final rest = text.substring(i + 1);
+      if (_skeleton(rest).isEmpty) return text; // Al-Fatihah
+      return rest.replaceFirst(_kLeadingMarks, '');
+    }
+    // Stop as soon as the text has diverged from the Basmala.
+    if (!_kBasmalaSkeleton.startsWith(acc)) return text;
+  }
+  return text;
+}
+
+/// Strips the byte-order mark the edition carries on Al-Fatihah 1:1, which
+/// rendered as a stray glyph at the very start of the Qur'an.
+String cleanArabic(String text) => text.replaceAll('﻿', '');

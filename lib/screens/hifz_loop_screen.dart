@@ -8,6 +8,7 @@ import 'package:just_audio/just_audio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../data/quran_data.dart';
 import '../l10n/app_localizations.dart';
+import '../services/quran_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/q_icons.dart';
 
@@ -214,7 +215,12 @@ class _HifzLoopScreenState extends State<HifzLoopScreen>
           for (final ayah in (editions[0]['ayahs'] as List? ?? [])) {
             final v = ayah['numberInSurah'] as int?;
             final text = ayah['text'] as String?;
-            if (v != null && text != null) arabic[v] = text;
+            // Same edition as the reader, so it carries the same Basmala
+            // prefixed to verse 1 — which is worse here, where a verse is
+            // being memorised word for word.
+            if (v != null && text != null) {
+              arabic[v] = cleanArabic(stripOpeningBasmala(text, v));
+            }
           }
           final Map<int, String> translit = {};
           for (final ayah in (editions[1]['ayahs'] as List? ?? [])) {
