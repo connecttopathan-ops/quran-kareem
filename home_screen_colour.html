@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home screen — colour directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --warm-bg:#F9F3E8; --surface:#FFFFFF; --surface2:#F0E8D4;
+    --border:#D4C090; --gold-border:#CEB060; --light-border2:#E8D4A0;
+    --text:#1A1208; --text2:#2A1E0E; --text-dim:#9A8060; --arabic:#1A0E00;
+    --gold:#CBA830; --gold-light:#E5C85A; --gold-dark:#8B6914; --gold-faint:#F5E8C0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:26px 18px 46px;background:#E6DCC8;color:var(--text);
+    font-family:"Noto Serif",Georgia,serif;-webkit-font-smoothing:antialiased}
+  .page{max-width:1180px;margin:0 auto}
+  h1{font-size:20px;margin:0 0 5px}
+  .lede{font-family:system-ui,sans-serif;font-size:13px;color:#6b5a42;margin:0 0 10px;line-height:1.6;max-width:84ch}
+  .lede b{color:#3b2f16}
+
+  .cols{display:flex;gap:20px;flex-wrap:wrap;margin-top:22px}
+  .col{flex:1 1 330px;min-width:320px;max-width:368px}
+  .ttl{font-family:system-ui,sans-serif;margin:0 0 3px;font-size:14px;font-weight:800;color:#2A1E0E}
+  .sub{font-family:system-ui,sans-serif;font-size:11.5px;color:#6b5a42;margin:0 0 11px;line-height:1.55;min-height:50px}
+
+  /* palette chips */
+  .pal{display:flex;gap:6px;margin-bottom:12px}
+  .sw{flex:1;height:34px;border-radius:7px;border:1px solid rgba(0,0,0,.12);position:relative}
+  .sw i{position:absolute;bottom:-15px;left:0;right:0;text-align:center;font-family:system-ui,sans-serif;
+    font-size:7.5px;color:#6b5a42;font-style:normal}
+  .palwrap{margin-bottom:22px}
+
+  /* the sample frame */
+  .frame{border-radius:18px;overflow:hidden;border:1px solid rgba(0,0,0,.12);box-shadow:0 5px 18px rgba(0,0,0,.14)}
+  .inner{padding:13px}
+
+  .eyebrow{font-family:system-ui,sans-serif;font-size:7.5px;letter-spacing:2px;font-weight:700}
+  .sect{font-family:system-ui,sans-serif;font-size:8px;letter-spacing:2.5px;font-weight:700;margin-bottom:7px;display:block}
+
+  /* continue-reading card (the one agreed change: progress bar) */
+  .cr{border-radius:14px;padding:12px 13px;margin-bottom:11px}
+  .crtop{display:flex;align-items:center;gap:11px}
+  .crico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex:none}
+  .crico svg{width:20px;height:20px}
+  .crnm{font-size:17px;font-weight:700;line-height:1.2}
+  .crmt{font-family:system-ui,sans-serif;font-size:11px;margin-top:2px}
+  .crch{margin-left:auto;flex:none}
+  .crch svg{width:16px;height:16px}
+  .bar{height:6px;border-radius:3px;margin-top:11px;overflow:hidden}
+  .bar i{display:block;height:100%;width:34%;border-radius:3px}
+  .pct{font-family:system-ui,sans-serif;font-size:10px;margin-top:6px}
+
+  /* a surah tile + a download button, to show the same palette elsewhere */
+  .tile{border-radius:11px;padding:9px 10px;display:flex;align-items:center;justify-content:space-between;
+    gap:6px;margin-bottom:11px}
+  .t1{font-family:system-ui,sans-serif;font-size:8px}
+  .t2{font-size:13px;font-weight:600;margin-top:1px}
+  .t3{font-family:system-ui,sans-serif;font-size:8.5px;margin-top:1px}
+  .tar{font-family:"Scheherazade New",serif;font-size:18px;line-height:1}
+  .dl{text-align:center;font-family:system-ui,sans-serif;font-size:10px;font-weight:700;
+    border-radius:8px;padding:8px}
+
+  /* ===== 0 — TODAY ===== */
+  .today .frame{background:var(--warm-bg)}
+  .today .cr{background:#fff;border:1px solid var(--gold-border)}
+  .today .sect{color:var(--text-dim)}
+  .today .crico{background:var(--gold-faint);border:1px solid var(--gold);color:var(--gold-dark)}
+  .today .crnm{color:var(--text)}
+  .today .crmt{color:var(--text-dim)}
+  .today .crch{color:var(--text-dim)}
+  .today .bar{background:var(--surface2)}
+  .today .bar i{background:var(--gold)}
+  .today .pct{color:var(--text-dim)}
+  .today .tile{background:#fff;border:1px solid var(--border)}
+  .today .t1,.today .t3{color:var(--text-dim)}
+  .today .t2{color:var(--text)}
+  .today .tar{color:var(--gold-dark)}
+  .today .dl{background:var(--surface2);color:var(--text2)}
+
+  /* ===== 1 — EMERALD ACCENT ===== */
+  .em .frame{background:var(--warm-bg)}
+  .em .sect{color:#1f5339}
+  .em .cr{background:linear-gradient(145deg,#15452f,#0f3324);border:1px solid #0b2a1d}
+  .em .crico{background:rgba(229,200,90,.16);border:1px solid rgba(229,200,90,.55);color:#E5C85A}
+  .em .crnm{color:#F6EFDC}
+  .em .crmt{color:#9ec0ad}
+  .em .crch{color:#E5C85A}
+  .em .bar{background:rgba(255,255,255,.16)}
+  .em .bar i{background:#E5C85A}
+  .em .pct{color:#9ec0ad}
+  .em .tile{background:#fff;border:1px solid var(--border)}
+  .em .t1,.em .t3{color:var(--text-dim)}
+  .em .t2{color:var(--text)}
+  .em .tar{color:#1f5339}
+  .em .dl{background:#fff;border:1px solid #1f5339;color:#1f5339}
+
+  /* ===== 2 — SOFT PAPER ===== */
+  .pp .frame{background:#F4ECDC}
+  .pp .sect{color:#8a7555}
+  .pp .cr{background:#FFFCF5;border:none;box-shadow:0 2px 10px rgba(110,82,16,.10),0 1px 3px rgba(0,0,0,.05)}
+  .pp .crico{background:#F7EDD2;color:var(--gold-dark)}
+  .pp .crnm{color:var(--text)}
+  .pp .crmt{color:#8a7555}
+  .pp .crch{color:#b6a179}
+  .pp .bar{background:#EFE4CD}
+  .pp .bar i{background:var(--gold-dark)}
+  .pp .pct{color:#8a7555}
+  .pp .tile{background:#FFFCF5;border:none;box-shadow:0 2px 8px rgba(110,82,16,.09)}
+  .pp .t1,.pp .t3{color:#8a7555}
+  .pp .t2{color:var(--text)}
+  .pp .tar{color:var(--gold-dark)}
+  .pp .dl{background:#F7EDD2;color:#6E5210}
+
+  /* ===== 3 — DEEPENED GOLD ===== */
+  .dg .frame{background:var(--warm-bg)}
+  .dg .sect{color:#6E5210}
+  .dg .cr{background:linear-gradient(145deg,#7d5c12,#5b4109);border:1px solid #4a3407}
+  .dg .crico{background:rgba(245,232,192,.18);border:1px solid rgba(245,232,192,.5);color:#F5E8C0}
+  .dg .crnm{color:#FAF4E4}
+  .dg .crmt{color:#d6c59a}
+  .dg .crch{color:#F5E8C0}
+  .dg .bar{background:rgba(255,255,255,.18)}
+  .dg .bar i{background:#F5E8C0}
+  .dg .pct{color:#d6c59a}
+  .dg .tile{background:#fff;border:1px solid var(--border)}
+  .dg .t1,.dg .t3{color:var(--text-dim)}
+  .dg .t2{color:var(--text)}
+  .dg .tar{color:#6E5210}
+  .dg .dl{background:#F5E8C0;border:1px solid #6E5210;color:#6E5210}
+
+  .foot{margin-top:26px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;
+    font-family:system-ui,sans-serif}
+  .foot h2{font-size:13.5px;margin:0 0 8px}
+  .foot p{font-size:12.5px;color:#6b5a42;line-height:1.7;margin:0 0 7px}
+  .foot b{color:#2A1E0E}
+  .foot code{background:var(--surface2);border-radius:4px;padding:1px 5px;font-size:11.5px;color:#2A1E0E}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Colour directions — structure untouched</h1>
+  <p class="lede">
+    No layout, order or content changes. The only functional addition is the one you kept: a
+    <b>progress bar on the continue-reading card</b>, shown in all four. Each column puts the same
+    three elements — that card, a surah tile, a download button — in a different colour treatment.
+  </p>
+
+  <div class="cols">
+
+    <!-- TODAY -->
+    <div class="col today">
+      <p class="ttl">Today</p>
+      <p class="sub">One hue throughout: gold on cream, white cards, a gold outline on everything.
+        Shown with the progress bar added, for comparison.</p>
+      <div class="palwrap"><div class="pal">
+        <div class="sw" style="background:#F9F3E8"><i>F9F3E8</i></div>
+        <div class="sw" style="background:#FFFFFF"><i>FFFFFF</i></div>
+        <div class="sw" style="background:#CEB060"><i>CEB060</i></div>
+        <div class="sw" style="background:#CBA830"><i>CBA830</i></div>
+        <div class="sw" style="background:#8B6914"><i>8B6914</i></div>
+      </div></div>
+      <div class="frame"><div class="inner">
+        <span class="sect">CONTINUE READING</span>
+        <div class="cr">
+          <div class="crtop">
+            <div class="crico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v16H4zm9 0h7v16h-7z"/></svg></div>
+            <div><div class="crnm">Al-Fatihah</div><div class="crmt">Surah 1 · verse 3 of 7</div></div>
+            <span class="crch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></span>
+          </div>
+          <div class="bar"><i></i></div>
+          <div class="pct">34% through the surah</div>
+        </div>
+        <div class="tile"><div><div class="t1">SURAH 36</div><div class="t2">Ya-Sin</div><div class="t3">83 verses</div></div><div class="tar">يس</div></div>
+        <div class="dl">Download to read</div>
+      </div></div>
+    </div>
+
+    <!-- 1 EMERALD -->
+    <div class="col em">
+      <p class="ttl">1 · Emerald accent</p>
+      <p class="sub">Adds one deep green as a second colour — the exact green already on the
+        Bukhari cover. Gold stays for prayer and the date; green marks reading.</p>
+      <div class="palwrap"><div class="pal">
+        <div class="sw" style="background:#F9F3E8"><i>F9F3E8</i></div>
+        <div class="sw" style="background:#15452F"><i>15452F</i></div>
+        <div class="sw" style="background:#1F5339"><i>1F5339</i></div>
+        <div class="sw" style="background:#CBA830"><i>CBA830</i></div>
+        <div class="sw" style="background:#E5C85A"><i>E5C85A</i></div>
+      </div></div>
+      <div class="frame"><div class="inner">
+        <span class="sect">CONTINUE READING</span>
+        <div class="cr">
+          <div class="crtop">
+            <div class="crico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v16H4zm9 0h7v16h-7z"/></svg></div>
+            <div><div class="crnm">Al-Fatihah</div><div class="crmt">Surah 1 · verse 3 of 7</div></div>
+            <span class="crch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></span>
+          </div>
+          <div class="bar"><i></i></div>
+          <div class="pct">34% through the surah</div>
+        </div>
+        <div class="tile"><div><div class="t1">SURAH 36</div><div class="t2">Ya-Sin</div><div class="t3">83 verses</div></div><div class="tar">يس</div></div>
+        <div class="dl">Download to read</div>
+      </div></div>
+    </div>
+
+    <!-- 2 SOFT PAPER -->
+    <div class="col pp">
+      <p class="ttl">2 · Soft paper</p>
+      <p class="sub">No new colour at all. Drops the gold outline from every card for a warm
+        shadow, warms white to <b>#FFFCF5</b> and deepens the page behind so cards lift off it.</p>
+      <div class="palwrap"><div class="pal">
+        <div class="sw" style="background:#F4ECDC"><i>F4ECDC</i></div>
+        <div class="sw" style="background:#FFFCF5"><i>FFFCF5</i></div>
+        <div class="sw" style="background:#F7EDD2"><i>F7EDD2</i></div>
+        <div class="sw" style="background:#8B6914"><i>8B6914</i></div>
+        <div class="sw" style="background:#6E5210"><i>6E5210</i></div>
+      </div></div>
+      <div class="frame"><div class="inner">
+        <span class="sect">CONTINUE READING</span>
+        <div class="cr">
+          <div class="crtop">
+            <div class="crico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v16H4zm9 0h7v16h-7z"/></svg></div>
+            <div><div class="crnm">Al-Fatihah</div><div class="crmt">Surah 1 · verse 3 of 7</div></div>
+            <span class="crch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></span>
+          </div>
+          <div class="bar"><i></i></div>
+          <div class="pct">34% through the surah</div>
+        </div>
+        <div class="tile"><div><div class="t1">SURAH 36</div><div class="t2">Ya-Sin</div><div class="t3">83 verses</div></div><div class="tar">يس</div></div>
+        <div class="dl">Download to read</div>
+      </div></div>
+    </div>
+
+    <!-- 3 DEEPENED GOLD -->
+    <div class="col dg">
+      <p class="ttl">3 · Deepened gold</p>
+      <p class="sub">Stays single-hue but widens the range: a bronze fill for the one card that
+        matters, pale cream for the rest. Hierarchy from depth, not from a new colour.</p>
+      <div class="palwrap"><div class="pal">
+        <div class="sw" style="background:#F9F3E8"><i>F9F3E8</i></div>
+        <div class="sw" style="background:#7D5C12"><i>7D5C12</i></div>
+        <div class="sw" style="background:#6E5210"><i>6E5210</i></div>
+        <div class="sw" style="background:#CBA830"><i>CBA830</i></div>
+        <div class="sw" style="background:#F5E8C0"><i>F5E8C0</i></div>
+      </div></div>
+      <div class="frame"><div class="inner">
+        <span class="sect">CONTINUE READING</span>
+        <div class="cr">
+          <div class="crtop">
+            <div class="crico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v16H4zm9 0h7v16h-7z"/></svg></div>
+            <div><div class="crnm">Al-Fatihah</div><div class="crmt">Surah 1 · verse 3 of 7</div></div>
+            <span class="crch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></span>
+          </div>
+          <div class="bar"><i></i></div>
+          <div class="pct">34% through the surah</div>
+        </div>
+        <div class="tile"><div><div class="t1">SURAH 36</div><div class="t2">Ya-Sin</div><div class="t3">83 verses</div></div><div class="tar">يس</div></div>
+        <div class="dl">Download to read</div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <h2>Two things worth knowing before you pick</h2>
+    <p>
+      <b>The real colour issue is that there is only one colour.</b> Background, cards, borders,
+      icons, Arabic and headings all sit in the same gold–cream band, so nothing can lead — the
+      only things that escape it are the three book covers, which is exactly why they are the most
+      striking part of the screen. Direction 1 borrows that. Direction 3 solves it without a new
+      hue. Direction 2 says the problem is the outlines, not the hue.
+    </p>
+    <p>
+      <b>The progress bar needs one small piece of data.</b> <code>AppState</code> stores
+      <code>lastScrollOffset</code> in pixels and <code>lastSurahNumber</code> — but pixels depend
+      on font size, reading mode and screen width, so they cannot honestly become a percentage, and
+      no last-verse number is stored. Recording the highest verse reached (the reader already
+      tracks it in <code>_seenVerseNumbers</code>) gives a true “verse 3 of 7”. Until then the bar
+      would be a guess, and I would rather add the field than draw a fake bar.
+    </p>
+  </div>
+</div>
+</body>
+</html>
