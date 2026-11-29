@@ -484,5 +484,9 @@
   "tafsirLoading": "Tafsir wird geladen…",
   "tafsirShownInEnglish": "Noch nicht übersetzt — auf Englisch angezeigt",
   "tafsirCoverage": "{done} von {total} Suren",
-  "tafsirSurahUntranslated": "{language} deckt diese Sure noch nicht ab — auf Englisch angezeigt"
+  "tafsirSurahUntranslated": "{language} deckt diese Sure noch nicht ab — auf Englisch angezeigt",
+  "verseActionTafsir": "Tafsir",
+  "verseActionPlay": "Abspielen",
+  "versePlayVerse": "Vers {verse} abspielen",
+  "versePauseVerse": "Vers {verse} pausieren"
 }

@@ -2529,5 +2529,33 @@
         "example": "Roman Urdu"
       }
     }
+  },
+  "verseActionTafsir": "Tafsir",
+  "@verseActionTafsir": {
+    "description": "Short label shown beside the tafsir icon on a verse for the first few readings, so a new reader learns what the icon does. Keep it short: it sits inside a small pill next to the play button."
+  },
+  "verseActionPlay": "Play",
+  "@verseActionPlay": {
+    "description": "Short label shown beside the play icon on a verse for the first few readings, so a new reader learns the icon plays the recitation. Keep it short: it sits inside a small pill."
+  },
+  "versePlayVerse": "Play verse {verse}",
+  "@versePlayVerse": {
+    "description": "Screen-reader label for the button on a verse that plays its recitation. Never shown visually.",
+    "placeholders": {
+      "verse": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "versePauseVerse": "Pause verse {verse}",
+  "@versePauseVerse": {
+    "description": "Screen-reader label for the button on a verse while its recitation is playing, which pauses it. Never shown visually.",
+    "placeholders": {
+      "verse": {
+        "type": "int",
+        "example": "4"
+      }
+    }
   }
 }

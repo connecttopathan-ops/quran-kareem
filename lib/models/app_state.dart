@@ -51,6 +51,16 @@ class AppState extends ChangeNotifier {
   bool _swipeEnabled = true;
   bool _showSurahHints = true;
 
+  // ── First-run hints on the verse action row ─────────────────────
+  // The tafsir and play buttons are bare icons, so a new reader has no way
+  // to tell what they do. Each carries its word until it has been used once,
+  // and in any case no longer than [_kVerseHintMaxOpens] openings of the
+  // reader, so a reader who never taps them is not nagged forever.
+  static const int _kVerseHintMaxOpens = 3;
+  bool _verseHintTafsirUsed = false;
+  bool _verseHintPlayUsed = false;
+  int _verseHintOpens = 0;
+
   // ── Stats & Continue Reading ────────────────────────────────────
   int _dayStreak = 0;
   int _surahsRead = 0;
@@ -98,6 +108,14 @@ class AppState extends ChangeNotifier {
   double get readingFontSize       => _readingFontSize;
   bool   get swipeEnabled          => _swipeEnabled;
   bool   get showSurahHints        => _showSurahHints;
+
+  /// Whether the verse row should spell out "Tafsir" beside its icon.
+  bool get showVerseTafsirHint =>
+      !_verseHintTafsirUsed && _verseHintOpens <= _kVerseHintMaxOpens;
+
+  /// Whether the verse row should spell out "Play" beside its icon.
+  bool get showVersePlayHint =>
+      !_verseHintPlayUsed && _verseHintOpens <= _kVerseHintMaxOpens;
   int    get dayStreak          => _dayStreak;
   int    get surahsRead         => _surahsRead;
   int    get versesRead         => _versesRead;
@@ -143,6 +161,9 @@ class AppState extends ChangeNotifier {
     _readingFontSize     = p.getDouble('font_size')    ?? 14.0;
     _swipeEnabled        = p.getBool('swipe_enabled')  ?? true;
     _showSurahHints      = p.getBool('show_surah_hints') ?? true;
+    _verseHintTafsirUsed = p.getBool('verse_hint_tafsir_used') ?? false;
+    _verseHintPlayUsed   = p.getBool('verse_hint_play_used')   ?? false;
+    _verseHintOpens      = p.getInt('verse_hint_opens')        ?? 0;
     _dayStreak           = p.getInt('dayStreak')       ?? 0;
     _surahsRead          = p.getInt('surahsRead')      ?? 0;
     _versesRead          = p.getInt('versesRead')      ?? 0;
@@ -284,6 +305,40 @@ class AppState extends ChangeNotifier {
     _showSurahHints = !_showSurahHints;
     final p = await SharedPreferences.getInstance();
     await p.setBool('show_surah_hints', _showSurahHints);
+    notifyListeners();
+  }
+
+  // ── First-run hints on the verse action row ─────────────────────
+
+  /// Counts one opening of the reader, for ageing out the verse-row hints.
+  ///
+  /// Called from `ReaderScreen.initState`. Stops counting once both labels
+  /// are done with, so the stored number cannot run away, and returns early
+  /// rather than notifying when nothing changed.
+  Future<void> noteReaderOpened() async {
+    if (_verseHintTafsirUsed && _verseHintPlayUsed) return;
+    if (_verseHintOpens > _kVerseHintMaxOpens) return;
+    _verseHintOpens++;
+    final p = await SharedPreferences.getInstance();
+    await p.setInt('verse_hint_opens', _verseHintOpens);
+    notifyListeners();
+  }
+
+  /// The reader has used the tafsir button, so it no longer needs its label.
+  Future<void> markVerseTafsirUsed() async {
+    if (_verseHintTafsirUsed) return;
+    _verseHintTafsirUsed = true;
+    final p = await SharedPreferences.getInstance();
+    await p.setBool('verse_hint_tafsir_used', true);
+    notifyListeners();
+  }
+
+  /// The reader has used the play button, so it no longer needs its label.
+  Future<void> markVersePlayUsed() async {
+    if (_verseHintPlayUsed) return;
+    _verseHintPlayUsed = true;
+    final p = await SharedPreferences.getInstance();
+    await p.setBool('verse_hint_play_used', true);
     notifyListeners();
   }
 

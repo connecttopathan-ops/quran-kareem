@@ -484,5 +484,9 @@
   "tafsirLoading": "A carregar o tafsir…",
   "tafsirShownInEnglish": "Ainda não traduzido — apresentado em inglês",
   "tafsirCoverage": "{done} de {total} suratas",
-  "tafsirSurahUntranslated": "O {language} ainda não abrange esta surata — apresentado em inglês"
+  "tafsirSurahUntranslated": "O {language} ainda não abrange esta surata — apresentado em inglês",
+  "verseActionTafsir": "Tafsir",
+  "verseActionPlay": "Ouvir",
+  "versePlayVerse": "Ouvir o versículo {verse}",
+  "versePauseVerse": "Pausar o versículo {verse}"
 }

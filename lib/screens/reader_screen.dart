@@ -112,6 +112,9 @@ class _ReaderScreenState extends State<ReaderScreen> {
     _loadBookmark();
     context.read<AppState>().recordSurahOpened(
       widget.surah.number, widget.surah.nameTransliteration);
+    // Ages out the first-run labels on the verse action buttons, so a reader
+    // who never taps them stops being told after a few visits.
+    context.read<AppState>().noteReaderOpened();
     _checkReadingModePicker();
   }
 
@@ -869,9 +872,17 @@ class _VerseCardState extends State<_VerseCard> {
                         fontWeight: FontWeight.bold, fontFamily: 'sans-serif'))),
               ),
               const SizedBox(width: 8),
-              Text('${surah.number}:${verse.number}',
-                  style: TextStyle(fontSize: 10, letterSpacing: 1,
-                      color: _RC.textDim(state.readerTheme), fontFamily: 'sans-serif')),
+              // Flexible so the reference gives way rather than overflowing
+              // when the action buttons carry their first-run labels, or when
+              // the system text scale is large.
+              Flexible(
+                child: Text('${surah.number}:${verse.number}',
+                    maxLines: 1,
+                    overflow: TextOverflow.fade,
+                    softWrap: false,
+                    style: TextStyle(fontSize: 10, letterSpacing: 1,
+                        color: _RC.textDim(state.readerTheme), fontFamily: 'sans-serif')),
+              ),
 
               // Now playing indicator
               if (isThisPlaying) ...[
@@ -882,36 +893,54 @@ class _VerseCardState extends State<_VerseCard> {
 
               // Tafsir — opens the explanation for this verse in a sheet.
               // Sits left of play so the two audio controls stay adjacent.
-              Semantics(
-                button: true,
-                label: L.of(context).tafsirOpenVerse(verse.number),
-                child: GestureDetector(
-                  onTap: () => showTafsirSheet(
+              _VerseAction(
+                semanticsLabel: L.of(context).tafsirOpenVerse(verse.number),
+                label: L.of(context).verseActionTafsir,
+                showLabel: state.showVerseTafsirHint,
+                icon: QIcon.book(size: 13, color: AppColors.gold),
+                background: AppColors.goldFaint
+                    .withOpacity(_RC.isDark(state.readerTheme) ? 0.15 : 0.5),
+                borderColor: AppColors.gold,
+                labelColor: AppColors.gold,
+                onTap: () {
+                  state.markVerseTafsirUsed();
+                  showTafsirSheet(
                     context,
                     surah: surah,
                     verseNumber: verse.number,
                     arabic: verse.arabic,
-                  ),
-                  child: Container(
-                    width: 28,
-                    height: 28,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AppColors.goldFaint.withOpacity(
-                          _RC.isDark(state.readerTheme) ? 0.15 : 0.5),
-                      border: Border.all(color: AppColors.gold),
-                    ),
-                    child: Center(
-                      child: QIcon.book(size: 13, color: AppColors.gold),
-                    ),
-                  ),
-                ),
+                  );
+                },
               ),
               const SizedBox(width: 8),
 
               // Play/pause button
-              GestureDetector(
+              _VerseAction(
+                semanticsLabel: isThisPlaying
+                    ? L.of(context).versePauseVerse(verse.number)
+                    : L.of(context).versePlayVerse(verse.number),
+                label: L.of(context).verseActionPlay,
+                // Only while it still reads "play": once it is playing the
+                // icon is a pause bar, which the word would contradict.
+                showLabel: state.showVersePlayHint && !isThisPlaying && !isThisLoading,
+                icon: isThisLoading
+                    ? const SizedBox(
+                        width: 12,
+                        height: 12,
+                        child: CircularProgressIndicator(
+                            strokeWidth: 1.5, color: Colors.white))
+                    : isThisPlaying
+                        ? QIcon.pause(size: 11, color: Colors.white)
+                        : QIcon.play(
+                            size: 11, color: _RC.textDim(state.readerTheme)),
+                background: isThisPlaying
+                    ? AppColors.gold
+                    : _RC.surface(state.readerTheme),
+                borderColor:
+                    isThisPlaying ? AppColors.gold : _RC.border(state.readerTheme),
+                labelColor: _RC.text(state.readerTheme),
                 onTap: () {
+                  state.markVersePlayUsed();
                   if (isThisPlaying) {
                     audio.togglePlayPause();
                   } else {
@@ -923,26 +952,6 @@ class _VerseCardState extends State<_VerseCard> {
                     );
                   }
                 },
-                child: Container(
-                  width: 28, height: 28,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: isThisPlaying
-                        ? AppColors.gold
-                        : _RC.surface(state.readerTheme),
-                    border: Border.all(
-                        color: isThisPlaying ? AppColors.gold : _RC.border(state.readerTheme)),
-                  ),
-                  child: Center(
-                    child: isThisLoading
-                        ? SizedBox(width: 12, height: 12,
-                            child: CircularProgressIndicator(
-                                strokeWidth: 1.5, color: Colors.white))
-                        : isThisPlaying
-                            ? QIcon.pause(size: 11, color: Colors.white)
-                            : QIcon.play(size: 11, color: _RC.textDim(state.readerTheme)),
-                  ),
-                ),
               ),
               const SizedBox(width: 8),
               QIcon.more(size: 16, color: context.textDim),
@@ -1020,6 +1029,89 @@ class _VerseCardState extends State<_VerseCard> {
         ]),
       );
     });
+  }
+}
+
+/// One action on a verse row: a round icon button that, for a new reader,
+/// widens into a pill carrying the word for what it does.
+///
+/// The icons alone say nothing to someone opening the app for the first time,
+/// so [showLabel] spells them out until the button has been used — see
+/// `AppState.showVerseTafsirHint`. The label is purely a teaching aid: the tap
+/// target, [semanticsLabel] and behaviour are identical either way, so a
+/// screen-reader user never hears it twice.
+class _VerseAction extends StatelessWidget {
+  const _VerseAction({
+    required this.icon,
+    required this.label,
+    required this.showLabel,
+    required this.semanticsLabel,
+    required this.background,
+    required this.borderColor,
+    required this.labelColor,
+    required this.onTap,
+  });
+
+  final Widget icon;
+  final String label;
+  final bool showLabel;
+  final String semanticsLabel;
+  final Color background;
+  final Color borderColor;
+  final Color labelColor;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: semanticsLabel,
+      // Carries the activation itself, because the visible word below is
+      // excluded: the label already says the same thing and more precisely
+      // ("Play verse 4"), and excluding the child without restating onTap
+      // would leave a button a screen reader could not press.
+      onTap: onTap,
+      excludeSemantics: true,
+      child: Tooltip(
+        message: semanticsLabel,
+        child: GestureDetector(
+          onTap: onTap,
+          child: AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              curve: Curves.easeOut,
+              height: 28,
+              padding: showLabel
+                  ? const EdgeInsets.symmetric(horizontal: 9)
+                  : EdgeInsets.zero,
+              width: showLabel ? null : 28,
+              decoration: BoxDecoration(
+                color: background,
+                border: Border.all(color: borderColor),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  icon,
+                  if (showLabel) ...[
+                    const SizedBox(width: 5),
+                    Text(
+                      label,
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        fontFamily: 'sans-serif',
+                        color: labelColor,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+    );
   }
 }
 
