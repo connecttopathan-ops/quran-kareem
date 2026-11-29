@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -814,6 +815,109 @@ class _VerseCardState extends State<_VerseCard> {
   AppState get state => widget.state;
   String? get translText => widget.translText;
 
+  /// The translation actually on screen, by the same precedence [build] uses.
+  String get _translationText => translText?.isNotEmpty == true
+      ? translText!
+      : (verse.translations[state.langCode]?.translation ??
+          verse.translations['en']?.translation ??
+          '');
+
+  void _copy(String text, String confirmation) {
+    Clipboard.setData(ClipboardData(text: text));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(confirmation),
+        backgroundColor: AppColors.goldDark,
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        duration: const Duration(seconds: 2),
+      ),
+    );
+  }
+
+  /// The "..." on a verse row. It drew an icon and did nothing at all before
+  /// this; copying a verse out was impossible anywhere in the reader.
+  void _openVerseMenu() {
+    final rt = state.readerTheme;
+    final l = L.of(context);
+    final reference = '${surah.nameTransliteration} ${surah.number}:${verse.number}';
+    final translation = _translationText;
+
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (sheetCtx) => Container(
+        decoration: BoxDecoration(
+          color: _RC.surface(rt),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          border: Border.all(color: _RC.border(rt)),
+        ),
+        padding: EdgeInsets.fromLTRB(
+            16, 12, 16, MediaQuery.of(sheetCtx).padding.bottom + 12),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Center(
+            child: Container(
+              width: 36,
+              height: 4,
+              decoration: BoxDecoration(
+                color: _RC.border(rt),
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(reference,
+                style: TextStyle(
+                    fontFamily: 'sans-serif',
+                    fontSize: 12,
+                    letterSpacing: 1,
+                    color: _RC.textDim(rt))),
+          ),
+          const SizedBox(height: 10),
+          _VerseMenuItem(
+            readerTheme: rt,
+            icon: QIcon.copy(size: 18, color: _RC.text(rt)),
+            label: l.verseCopyAll,
+            onTap: () {
+              Navigator.pop(sheetCtx);
+              // Everything the card shows, in reading order, with the
+              // reference last so a pasted verse can be traced back.
+              final parts = <String>[
+                verse.arabic,
+                if (state.showTranslit && verse.transliteration.isNotEmpty)
+                  verse.transliteration,
+                if (translation.isNotEmpty) translation,
+                reference,
+              ];
+              _copy(parts.join('\n\n'), l.verseCopied);
+            },
+          ),
+          _VerseMenuItem(
+            readerTheme: rt,
+            icon: QIcon.copy(size: 18, color: _RC.text(rt)),
+            label: l.verseCopyArabic,
+            onTap: () {
+              Navigator.pop(sheetCtx);
+              _copy('${verse.arabic}\n\n$reference', l.verseCopied);
+            },
+          ),
+          if (translation.isNotEmpty)
+            _VerseMenuItem(
+              readerTheme: rt,
+              icon: QIcon.copy(size: 18, color: _RC.text(rt)),
+              label: l.verseCopyTranslation,
+              onTap: () {
+                Navigator.pop(sheetCtx);
+                _copy('$translation\n\n$reference', l.verseCopied);
+              },
+            ),
+        ]),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     // verse.transliteration is always the Roman Arabic (from en.transliteration).
@@ -954,7 +1058,27 @@ class _VerseCardState extends State<_VerseCard> {
                 },
               ),
               const SizedBox(width: 8),
-              QIcon.more(size: 16, color: context.textDim),
+              Semantics(
+                button: true,
+                label: L.of(context).verseMoreActions(verse.number),
+                onTap: _openVerseMenu,
+                excludeSemantics: true,
+                child: Tooltip(
+                  message: L.of(context).verseMoreActions(verse.number),
+                  child: GestureDetector(
+                    onTap: _openVerseMenu,
+                    // Opaque so the whole padded box takes the tap, not just
+                    // the three dots themselves.
+                    behavior: HitTestBehavior.opaque,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 4, vertical: 6),
+                      child: QIcon.more(
+                          size: 16, color: _RC.textDim(state.readerTheme)),
+                    ),
+                  ),
+                ),
+              ),
             ]),
           ),
 
@@ -1029,6 +1153,43 @@ class _VerseCardState extends State<_VerseCard> {
         ]),
       );
     });
+  }
+}
+
+/// One row of the verse "..." sheet.
+class _VerseMenuItem extends StatelessWidget {
+  const _VerseMenuItem({
+    required this.readerTheme,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final ReaderTheme readerTheme;
+  final Widget icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(10),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 6),
+        child: Row(children: [
+          icon,
+          const SizedBox(width: 14),
+          Expanded(
+            child: Text(label,
+                style: TextStyle(
+                    fontSize: 15,
+                    fontFamily: 'sans-serif',
+                    color: _RC.text(readerTheme))),
+          ),
+        ]),
+      ),
+    );
   }
 }
 

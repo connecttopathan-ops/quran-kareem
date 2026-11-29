@@ -488,5 +488,10 @@
   "verseActionTafsir": "Tafsir",
   "verseActionPlay": "Abspielen",
   "versePlayVerse": "Vers {verse} abspielen",
-  "versePauseVerse": "Vers {verse} pausieren"
+  "versePauseVerse": "Vers {verse} pausieren",
+  "verseCopyAll": "Vers kopieren",
+  "verseCopyArabic": "Arabisch kopieren",
+  "verseCopyTranslation": "Übersetzung kopieren",
+  "verseCopied": "Vers in die Zwischenablage kopiert",
+  "verseMoreActions": "Weitere Aktionen für Vers {verse}"
 }

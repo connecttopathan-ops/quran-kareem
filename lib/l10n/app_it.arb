@@ -488,5 +488,10 @@
   "verseActionTafsir": "Tafsir",
   "verseActionPlay": "Ascolta",
   "versePlayVerse": "Ascolta il versetto {verse}",
-  "versePauseVerse": "Metti in pausa il versetto {verse}"
+  "versePauseVerse": "Metti in pausa il versetto {verse}",
+  "verseCopyAll": "Copia il versetto",
+  "verseCopyArabic": "Copia l'arabo",
+  "verseCopyTranslation": "Copia la traduzione",
+  "verseCopied": "Versetto copiato negli appunti",
+  "verseMoreActions": "Altre azioni per il versetto {verse}"
 }

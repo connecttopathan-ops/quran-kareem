@@ -2557,5 +2557,31 @@
         "example": "4"
       }
     }
+  },
+  "verseCopyAll": "Copy verse",
+  "@verseCopyAll": {
+    "description": "Label on the first item of the menu opened by the \"...\" button on a verse. Copies the verse's Arabic, its transliteration if shown, its translation and its reference to the clipboard."
+  },
+  "verseCopyArabic": "Copy Arabic",
+  "@verseCopyArabic": {
+    "description": "Menu item on a verse that copies only the Arabic text of the verse, plus its reference, to the clipboard."
+  },
+  "verseCopyTranslation": "Copy translation",
+  "@verseCopyTranslation": {
+    "description": "Menu item on a verse that copies only the translated meaning of the verse, plus its reference, to the clipboard."
+  },
+  "verseCopied": "Verse copied to clipboard",
+  "@verseCopied": {
+    "description": "Brief confirmation toast (snackbar) shown after a verse has been placed on the device clipboard."
+  },
+  "verseMoreActions": "More actions for verse {verse}",
+  "@verseMoreActions": {
+    "description": "Screen-reader label and long-press tooltip for the \"...\" button on a verse row, which opens that verse's menu. Never shown as visible text.",
+    "placeholders": {
+      "verse": {
+        "type": "int",
+        "example": "4"
+      }
+    }
   }
 }

@@ -488,5 +488,10 @@
   "verseActionTafsir": "Tafsir",
   "verseActionPlay": "Escuchar",
   "versePlayVerse": "Reproducir el versículo {verse}",
-  "versePauseVerse": "Pausar el versículo {verse}"
+  "versePauseVerse": "Pausar el versículo {verse}",
+  "verseCopyAll": "Copiar versículo",
+  "verseCopyArabic": "Copiar el árabe",
+  "verseCopyTranslation": "Copiar la traducción",
+  "verseCopied": "Versículo copiado al portapapeles",
+  "verseMoreActions": "Más acciones para el versículo {verse}"
 }

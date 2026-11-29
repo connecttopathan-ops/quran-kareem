@@ -1156,8 +1156,15 @@ class _PrayerGridState extends State<_PrayerGrid> {
                                 style: TextStyle(
                                     fontSize: 9,
                                     fontFamily: 'sans-serif',
+                                    // Near-black reads well on the light
+                                    // card's translucent dark chip, but in
+                                    // dark mode that chip is a faint gold wash
+                                    // over a near-black tile and the count
+                                    // vanished into it.
                                     color: isCurrent
-                                        ? const Color(0xFF2C1A00)
+                                        ? (context.isDark
+                                            ? AppColors.gold
+                                            : const Color(0xFF2C1A00))
                                         : context.textDim)),
                           ),
                         ],

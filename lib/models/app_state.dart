@@ -29,7 +29,11 @@ class AppState extends ChangeNotifier {
 
   // ── Display ─────────────────────────────────────────────────────
   bool _isDarkMode = false;        // app-level dark mode
-  ReaderTheme _readerTheme = ReaderTheme.warm; // reader-specific theme
+  // The reader theme the user picked in reader settings. Only consulted
+  // directly once _readerThemePicked is true; until then the reader follows
+  // the app-level dark mode instead. See [readerTheme].
+  ReaderTheme _readerTheme = ReaderTheme.warm;
+  bool _readerThemePicked = false;
 
   // ── Text sizes ──────────────────────────────────────────────────
   double _arabicFontSize   = 24.0; // range 16–40
@@ -95,7 +99,19 @@ class AppState extends ChangeNotifier {
   String get tafsirLang => resolveTafsirLang(_tafsirLangCode, _langCode);
 
   bool   get isDarkMode         => _isDarkMode;
-  ReaderTheme get readerTheme   => _readerTheme;
+
+  /// The theme the reader should actually paint itself in.
+  ///
+  /// Turning on dark mode in Settings used to leave the reader bright, because
+  /// the reader has a theme of its own. So app dark mode drives the reader
+  /// too, right up until the reader's own theme picker is used; from then on
+  /// that choice wins, in both app themes.
+  ///
+  /// The reader's own theme picker reads this too, so when dark mode has
+  /// carried the reader into dark, "Dark" is what shows as selected — which is
+  /// the honest answer, and tapping any card there makes the choice explicit.
+  ReaderTheme get readerTheme =>
+      _readerThemePicked ? _readerTheme : (_isDarkMode ? ReaderTheme.dark : _readerTheme);
   double get arabicFontSize     => _arabicFontSize;
   double get translitFontSize   => _translitFontSize;
   double get translationFontSize => _translationFontSize;
@@ -149,6 +165,10 @@ class AppState extends ChangeNotifier {
         : kTafsirFollowTranslation;
     _isDarkMode          = p.getBool('isDarkMode')     ?? false;
     _readerTheme         = ReaderTheme.values[p.getInt('readerTheme') ?? 0];
+    // 'readerTheme' is only ever written by setReaderTheme, so an existing
+    // installation that holds the key had the picker used on it at some point:
+    // treat that as an explicit choice rather than overriding it on upgrade.
+    _readerThemePicked   = p.getBool('readerThemePicked') ?? p.containsKey('readerTheme');
     _arabicFontSize      = p.getDouble('arabicSize')   ?? 24.0;
     _translitFontSize    = p.getDouble('translitSize') ?? 13.0;
     _translationFontSize = p.getDouble('transSize')    ?? 14.0;
@@ -219,8 +239,10 @@ class AppState extends ChangeNotifier {
 
   Future<void> setReaderTheme(ReaderTheme theme) async {
     _readerTheme = theme;
+    _readerThemePicked = true;
     final p = await SharedPreferences.getInstance();
     await p.setInt('readerTheme', theme.index);
+    await p.setBool('readerThemePicked', true);
     notifyListeners();
   }
 
