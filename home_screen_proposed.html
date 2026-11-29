@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home screen — reading first</title>
+<title>Home screen — visual pass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
@@ -13,27 +13,28 @@
     --border:#D4C090; --gold-border:#CEB060; --light-border2:#E8D4A0;
     --text:#1A1208; --text2:#2A1E0E; --text-dim:#9A8060; --arabic:#1A0E00;
     --gold:#CBA830; --gold-light:#E5C85A; --gold-dark:#8B6914; --gold-faint:#F5E8C0;
-    /* the app's real gradients */
     --grad-cal:linear-gradient(90deg,#f5e8c4,#edd99e);
     --grad-ayah:linear-gradient(90deg,#f5e8cc,#efdba8);
+    --ink-on-gold:#4a3a14;            /* NEW: readable text on the gold cards */
   }
   *{box-sizing:border-box}
   body{margin:0;padding:24px 16px 40px;background:#E9DFCB;color:var(--text);
     font-family:"Noto Serif",Georgia,serif;-webkit-font-smoothing:antialiased}
-  .page{max-width:980px;margin:0 auto}
+  .page{max-width:1030px;margin:0 auto}
   h1{font-size:19px;margin:0 0 5px}
-  .lede{font-family:system-ui,sans-serif;font-size:13px;color:#6b5a42;margin:0 0 22px;line-height:1.6;max-width:74ch}
+  .lede{font-family:system-ui,sans-serif;font-size:13px;color:#6b5a42;margin:0 0 22px;line-height:1.6;max-width:76ch}
   .stage{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}
 
   .phone{width:392px;flex:none;background:var(--warm-bg);border:1px solid var(--border);
     border-radius:22px;overflow:hidden;box-shadow:0 6px 26px rgba(0,0,0,.16)}
   .eyebrow{font-family:system-ui,sans-serif;font-size:7.5px;letter-spacing:2px;color:var(--text-dim);font-weight:700}
-  .sectitle{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:1.6px;font-weight:700;
-    color:var(--text2);margin:0 2px 7px}
 
-  /* header */
-  .header{padding:12px 16px 10px;border-bottom:1px solid var(--border)}
-  .htop{display:flex;align-items:flex-start;gap:10px}
+  /* CHANGE A — section headings carry weight instead of receding */
+  .sectitle{font-family:system-ui,sans-serif;font-size:11.5px;letter-spacing:.8px;font-weight:800;
+    color:var(--text2);margin:0 2px 8px;display:flex;align-items:center;gap:7px}
+  .sectitle:before{content:"";width:3px;height:12px;border-radius:2px;background:var(--gold)}
+
+  .header{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:10px}
   .salaam{font-size:21px;line-height:1.2;margin-top:2px}
   .salaam b{color:var(--gold-dark);font-weight:400}
   .ar-salaam{font-family:"Scheherazade New",serif;font-size:15px;color:var(--gold-dark);margin-top:1px}
@@ -41,87 +42,90 @@
     background:rgba(203,168,48,.08);border:1px solid rgba(203,168,48,.4);
     font-family:system-ui,sans-serif;font-size:11px;font-weight:600;color:var(--gold-dark);flex:none}
   .sponsor svg{width:13px;height:13px}
-  /* NEW: slim date line, replacing the big calendar block at the top */
-  .dateline{display:flex;align-items:center;gap:7px;margin-top:9px;padding-top:8px;
-    border-top:1px dashed rgba(203,168,48,.45);font-family:system-ui,sans-serif;font-size:11px;color:var(--text-dim)}
-  .dateline .ar{font-family:"Scheherazade New",serif;font-size:15px;color:var(--gold-dark)}
-  .dateline b{color:var(--text2);font-weight:600;font-family:system-ui,sans-serif}
 
   .body{padding:12px 13px 10px}
-
-  /* 1 — HERO: continue reading */
-  .hero{background:var(--grad-cal);border:1px solid var(--gold-border);border-radius:14px;
-    padding:13px 14px 14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(203,168,48,.18)}
-  .hero .top{display:flex;align-items:center;justify-content:space-between}
-  .streak{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.65);
-    border:1px solid rgba(203,168,48,.5);border-radius:12px;padding:3px 8px;
-    font-family:system-ui,sans-serif;font-size:10px;font-weight:700;color:var(--gold-dark)}
-  .hero .nm{font-size:22px;font-weight:700;margin-top:7px;line-height:1.15}
-  .hero .mt{font-family:system-ui,sans-serif;font-size:11.5px;color:#7a6440;margin-top:2px}
-  .bar{height:5px;border-radius:3px;background:rgba(255,255,255,.6);margin-top:10px;overflow:hidden}
-  .bar i{display:block;height:100%;width:34%;background:var(--gold-dark);border-radius:3px}
-  .hero .cta{margin-top:11px;display:flex;align-items:center;gap:8px}
-  .btn{flex:1;text-align:center;padding:10px;border-radius:11px;background:var(--gold-dark);color:#fff;
-    font-family:system-ui,sans-serif;font-size:13px;font-weight:700}
-  .btn.ghost{flex:none;width:44px;background:rgba(255,255,255,.7);color:var(--gold-dark);
-    border:1px solid rgba(203,168,48,.5);display:grid;place-items:center;padding:0;height:38px}
-  .btn.ghost svg{width:15px;height:15px}
-
-  /* generic card */
   .card{background:var(--surface);border:1px solid var(--gold-border);border-radius:14px;
     box-shadow:0 2px 8px rgba(203,168,48,.10),0 1px 4px rgba(0,0,0,.05);margin-bottom:12px;overflow:hidden}
   .sec{padding:12px 14px}
 
-  /* 2 — ayah (now white, gold reserved for the hero) */
-  .ayah{text-align:center}
-  .ayah .eyebrow{display:block;margin-bottom:6px;color:var(--gold-dark)}
-  .ayah-ar{font-family:"Scheherazade New",serif;font-size:19px;line-height:2;direction:rtl;color:var(--arabic)}
-  .rule{height:1px;background:var(--light-border2);margin:9px 6px}
-  .ayah-tr{font-family:system-ui,sans-serif;font-size:12.5px;color:var(--text2);line-height:1.6}
-  .ayah-it{font-size:11.5px;font-style:italic;color:var(--text-dim);margin-top:6px;line-height:1.55}
-  .ayah-rf{font-family:system-ui,sans-serif;font-size:9.5px;color:var(--text-dim);margin-top:7px}
-
-  /* 3 — prayer (keeps its gold date strip) */
-  .pstrip{background:var(--grad-cal);padding:7px 14px;display:flex;align-items:center;justify-content:space-between}
-  .pstrip .d{font-family:system-ui,sans-serif;font-size:11px;color:#6b5a42}
-  .pstrip .d b{font-family:"Noto Serif",serif;font-size:13px;color:var(--text2)}
-  .pstrip .loc{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.7);
+  /* 1 calendar + prayer — same place, same contents */
+  .cal{background:var(--grad-cal);padding:8px 14px 7px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .hday{font-size:32px;line-height:1;color:var(--text)}
+  .hmon{font-size:16px;font-style:italic;color:var(--text2);margin-top:1px}
+  .hyr{font-family:system-ui,sans-serif;font-size:11px;color:var(--ink-on-gold);margin-top:1px}
+  .ar-num{font-family:"Scheherazade New",serif;font-size:30px;line-height:1;color:var(--gold-dark);text-align:right}
+  .ar-mon{font-family:"Scheherazade New",serif;font-size:15px;color:var(--text2);text-align:right}
+  .greg{font-family:system-ui,sans-serif;font-size:11px;color:var(--ink-on-gold);text-align:right;margin-top:1px}
+  .pbody{padding:10px 14px 12px}
+  .prow{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+  .loc{display:inline-flex;align-items:center;gap:4px;background:var(--surface);
     border:1px solid rgba(203,168,48,.5);border-radius:14px;padding:3px 9px;
     font-family:system-ui,sans-serif;font-size:10px;color:var(--text2)}
-  .pbody{padding:10px 14px 12px}
-  .next{display:flex;align-items:center;gap:6px;font-family:system-ui,sans-serif;font-size:12px;color:var(--text-dim);margin-bottom:9px}
-  .next .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
-  .next b{color:var(--gold-dark)}
   .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-  .pcell{text-align:center;padding:6px 2px 7px;border-radius:9px;background:var(--surface2);border:1px solid var(--light-border2)}
-  .pcell.on{background:var(--gold-faint);border-color:var(--gold)}
+  .pcell{text-align:center;padding:6px 2px 7px;border-radius:9px;background:var(--surface2);
+    border:1px solid var(--light-border2);position:relative}
+  /* CHANGE B — the live prayer is unmistakable */
+  .pcell.on{background:var(--gold-faint);border-color:var(--gold);box-shadow:0 0 0 2px rgba(203,168,48,.28)}
+  .pcell.on:before{content:"NOW";position:absolute;top:-7px;left:50%;transform:translateX(-50%);
+    background:var(--gold-dark);color:#fff;font-family:system-ui,sans-serif;font-size:6.5px;font-weight:800;
+    letter-spacing:.8px;padding:1.5px 5px;border-radius:5px}
   .pcell .p1{font-family:system-ui,sans-serif;font-size:8.5px;color:var(--text-dim)}
   .pcell .p2{font-family:system-ui,sans-serif;font-size:12px;font-weight:700;color:var(--text2);margin-top:1px}
   .pcell .p3{font-family:system-ui,sans-serif;font-size:7.5px;color:var(--text-dim);background:rgba(0,0,0,.04);
     border-radius:5px;padding:1px 0;margin-top:3px}
   .hint{text-align:center;font-family:system-ui,sans-serif;font-size:9px;color:var(--text-dim);margin-top:7px}
+  .next{display:flex;align-items:center;gap:6px;font-family:system-ui,sans-serif;font-size:12px;
+    color:var(--text-dim);margin-top:8px}
+  .next .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  .next b{color:var(--gold-dark)}
 
-  /* 4 — quick actions */
-  .qa{display:flex;gap:9px;overflow:hidden;margin:0 -13px 12px;padding:0 13px;height:118px}
+  /* 2 quick actions — same six, stronger tiles */
+  .qa{display:flex;gap:9px;overflow:hidden;margin:0 -13px 12px;padding:0 13px;height:120px}
   .qa-tile{width:112px;flex:none;background:var(--surface);border:1px solid var(--border);border-top:none;
     border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(203,168,48,.10);display:flex;flex-direction:column}
-  .qa-strip{height:3px;background:linear-gradient(90deg,rgba(203,168,48,.6),rgba(229,200,90,.3))}
+  /* CHANGE C — the gold strip actually reads as gold */
+  .qa-strip{height:4px;background:linear-gradient(90deg,var(--gold),var(--gold-light))}
   .qa-in{padding:11px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1}
-  .qa-ic{width:40px;height:40px;border-radius:50%;background:rgba(245,232,192,.55);display:grid;place-items:center;color:var(--gold-dark)}
-  .qa-ic svg{width:20px;height:20px}
+  .qa-ic{width:42px;height:42px;border-radius:50%;background:var(--gold-faint);
+    border:1px solid rgba(203,168,48,.45);display:grid;place-items:center;color:var(--gold-dark)}
+  .qa-ic svg{width:21px;height:21px}
   .qa-l{font-family:system-ui,sans-serif;font-size:12px;font-weight:700;margin-top:8px;color:var(--text)}
   .qa-s{font-family:system-ui,sans-serif;font-size:8.5px;color:var(--text-dim);margin-top:2px;text-align:center}
+  .qa-tile.soon{opacity:.55}
+  .qa-tile.soon .qa-strip{background:var(--border)}
+  .qa-tile.soon .qa-s{color:var(--gold-dark);font-weight:700}
 
-  /* 5 — your surahs */
-  .pop{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-  .ptile{border:1px solid var(--border);border-radius:11px;background:var(--surface);padding:9px 10px;
-    display:flex;align-items:center;justify-content:space-between;gap:6px}
-  .ptile .n1{font-family:system-ui,sans-serif;font-size:8px;color:var(--text-dim)}
-  .ptile .n2{font-size:13px;font-weight:600;color:var(--text);margin-top:1px}
-  .ptile .n3{font-family:system-ui,sans-serif;font-size:8.5px;color:var(--gold-dark);margin-top:2px}
-  .ptile .ar{font-family:"Scheherazade New",serif;font-size:17px;color:var(--gold-dark)}
+  /* 3 continue reading — same slot, visually weightier */
+  .cont{display:flex;align-items:center;gap:11px}
+  .cbar{width:4px;align-self:stretch;border-radius:2px;background:var(--gold)}
+  .cicon{width:44px;height:44px;border-radius:11px;background:var(--gold-faint);border:1px solid var(--gold);
+    display:grid;place-items:center;color:var(--gold-dark);flex:none}
+  .cicon svg{width:21px;height:21px}
+  .cmain{flex:1;min-width:0}
+  .cmain .nm{font-size:17px;font-weight:700;line-height:1.2}
+  .cmain .mt{font-family:system-ui,sans-serif;font-size:11px;color:var(--text-dim);margin-top:2px}
+  .chev{color:var(--gold-dark);flex:none}
+  .chev svg{width:17px;height:17px}
+  /* CHANGE D */
+  .bar{height:5px;border-radius:3px;background:var(--surface2);margin-top:11px;overflow:hidden}
+  .bar i{display:block;height:100%;width:34%;background:var(--gold);border-radius:3px}
+  .crow{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+  .pct{font-family:system-ui,sans-serif;font-size:10px;color:var(--text-dim)}
+  .streak{display:inline-flex;align-items:center;gap:4px;background:var(--gold-faint);
+    border:1px solid var(--gold);border-radius:12px;padding:3px 9px;
+    font-family:system-ui,sans-serif;font-size:10px;font-weight:700;color:var(--gold-dark)}
 
-  /* 6 — books */
+  /* 4 ayah — same gold card, readable text */
+  .ayah{background:var(--grad-ayah);text-align:center}
+  .ayah .eyebrow{display:block;margin-bottom:6px;color:var(--gold-dark)}
+  .ayah-ar{font-family:"Scheherazade New",serif;font-size:19px;line-height:2;direction:rtl;color:var(--arabic)}
+  .rule{height:1px;background:rgba(139,105,20,.3);margin:9px 6px}
+  .ayah-tr{font-family:system-ui,sans-serif;font-size:12.5px;color:var(--text);line-height:1.6}
+  /* CHANGE E */
+  .ayah-it{font-size:11.5px;font-style:italic;color:var(--ink-on-gold);margin-top:6px;line-height:1.55}
+  .ayah-rf{font-family:system-ui,sans-serif;font-size:9.5px;color:var(--ink-on-gold);margin-top:7px;font-weight:600}
+
+  /* 5 books */
   .srow{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
   .seeall{font-family:system-ui,sans-serif;font-size:11px;color:var(--gold-dark);font-weight:700}
   .chips{display:flex;gap:7px;margin-bottom:9px}
@@ -134,101 +138,89 @@
   .bk .mt{padding:7px 8px 8px}
   .bk .t{font-family:system-ui,sans-serif;font-size:10px;font-weight:700;color:var(--text2);line-height:1.25}
   .bk .a{font-family:system-ui,sans-serif;font-size:8.5px;color:var(--text-dim);margin-top:2px}
-  .bk .dl{margin-top:7px;text-align:center;font-family:system-ui,sans-serif;font-size:9px;
-    background:var(--surface2);border-radius:7px;padding:5px;color:var(--text2)}
+  /* CHANGE F — reads as an action, not a disabled chip */
+  .bk .dl{margin-top:7px;text-align:center;font-family:system-ui,sans-serif;font-size:9px;font-weight:700;
+    background:var(--gold-faint);border:1px solid var(--gold);border-radius:7px;padding:5px;color:var(--gold-dark);
+    display:flex;align-items:center;justify-content:center;gap:4px}
+  .bk .dl svg{width:9px;height:9px}
 
-  /* 7 — progress */
+  /* 6 popular surahs — same four, tidier tiles */
+  .pop{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  /* CHANGE G */
+  .ptile{border:1px solid var(--border);border-radius:11px;background:var(--surface);padding:9px 10px;
+    display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:58px}
+  .ptile .n1{font-family:system-ui,sans-serif;font-size:8px;color:var(--text-dim);letter-spacing:.6px}
+  .ptile .n2{font-size:13px;font-weight:600;color:var(--text);margin-top:1px}
+  .ptile .n3{font-family:system-ui,sans-serif;font-size:8.5px;color:var(--text-dim);margin-top:1px}
+  .ptile .ar{font-family:"Scheherazade New",serif;font-size:18px;color:var(--gold-dark);line-height:1;flex:none}
+
+  /* 7 progress */
   .stats{display:flex;gap:9px}
-  .st{flex:1;text-align:center;border:1px solid var(--border);border-radius:11px;background:var(--surface);padding:9px 4px}
-  .st .v{font-family:"Noto Serif",serif;font-size:19px;color:var(--gold-dark)}
-  .st .k{font-family:system-ui,sans-serif;font-size:8.5px;color:var(--text-dim);margin-top:1px}
+  .st{flex:1;text-align:center;border:1px solid var(--border);border-radius:11px;background:var(--surface);padding:10px 4px}
+  .st .v{font-size:21px;color:var(--gold-dark);line-height:1}
+  .st .k{font-family:system-ui,sans-serif;font-size:8.5px;color:var(--text-dim);margin-top:3px}
 
-  /* bottom nav */
   .nav{border-top:1px solid var(--border);display:flex;background:var(--warm-bg);padding:9px 0 11px}
   .nv{flex:1;text-align:center;font-family:system-ui,sans-serif;font-size:11px;color:var(--text-dim)}
   .nv svg{width:21px;height:21px;display:block;margin:0 auto 3px}
   .nv.on{color:var(--gold-dark);font-weight:700}
 
-  /* notes */
-  .notes{flex:1;min-width:300px;max-width:450px}
+  /* notes + before/after swatches */
+  .notes{flex:1;min-width:320px;max-width:500px}
   .notes h2{font-size:14px;margin:0 0 10px;font-family:system-ui,sans-serif}
   .n{background:#fff;border:1px solid var(--border);border-left:3px solid var(--gold);
     border-radius:10px;padding:10px 12px;margin-bottom:9px;font-family:system-ui,sans-serif}
-  .n > b{display:block;font-size:12.5px;color:var(--text2);margin-bottom:3px}
+  .n > b{display:block;font-size:12.5px;color:var(--text2);margin-bottom:4px}
   .n span{font-size:12px;color:#6b5a42;line-height:1.6}
   .n span b{color:var(--text2)}
-  .n code{background:var(--surface2);border-radius:4px;padding:1px 5px;font-size:11px;color:var(--text2)}
-  .pin{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--gold);
-    color:#fff;font-size:10px;font-weight:700;margin-right:6px;vertical-align:1px}
+  .ba{display:flex;gap:9px;margin-top:8px;align-items:stretch}
+  .ba > div{flex:1;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:var(--warm-bg)}
+  .ba .cap{font-size:8.5px;letter-spacing:1px;font-weight:800;color:var(--text-dim);
+    padding:4px 7px;background:var(--surface2);border-bottom:1px solid var(--border)}
+  .ba .in{padding:9px}
   .keep{border-left-color:#9A8060}
 </style>
 </head>
 <body>
 <div class="page">
-  <h1>Home screen — reading first</h1>
+  <h1>Home screen — visual pass, nothing moves</h1>
   <p class="lede">
-    Same visual language, reordered around reading, with prayer times and the reminder kept
-    one glance away. Drawn from your screenshots, using the app's real gradients
-    (<code>#f5e8c4→#edd99e</code>) and the bottom bar I missed last time.
+    Every section stays exactly where it is, in the same order, with the same contents — the
+    prayer card still first, all six shortcuts still there. Only how things look changes.
   </p>
 
   <div class="stage">
     <div class="phone">
-      <!-- header -->
       <div class="header">
-        <div class="htop">
-          <div style="flex:1;min-width:0">
-            <div class="eyebrow">GOOD EVENING</div>
-            <div class="salaam">Assalamu <b>Alaikum</b></div>
-            <div class="ar-salaam">اَلسَّلَامُ عَلَيْكُمْ</div>
-          </div>
-          <span class="sponsor">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.6-9.3-8.3C.6 9.3 2.6 5 6.6 5c2 0 3.4 1.1 4.2 2.3h2.4C14 6.1 15.4 5 17.4 5c4 0 6 4.3 3.9 7.7C19 16.4 12 21 12 21z"/></svg>
-            Sponsor a Quran
-          </span>
+        <div style="flex:1;min-width:0">
+          <div class="eyebrow">GOOD EVENING</div>
+          <div class="salaam">Assalamu <b>Alaikum</b></div>
+          <div class="ar-salaam">اَلسَّلَامُ عَلَيْكُمْ</div>
         </div>
-        <div class="dateline">
-          <span class="ar">١٨</span>
-          <b>Jumada al-Thani 1448</b>
-          <span>·</span>
-          <span>Sun, Nov 29</span>
-        </div>
+        <span class="sponsor">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.6-9.3-8.3C.6 9.3 2.6 5 6.6 5c2 0 3.4 1.1 4.2 2.3h2.4C14 6.1 15.4 5 17.4 5c4 0 6 4.3 3.9 7.7C19 16.4 12 21 12 21z"/></svg>
+          Sponsor a Quran
+        </span>
       </div>
 
       <div class="body">
-        <!-- 1 HERO -->
-        <div class="hero">
-          <div class="top">
-            <span class="eyebrow" style="color:#8B6914">CONTINUE READING</span>
-            <span class="streak">✦ 5-day streak</span>
-          </div>
-          <div class="nm">Yusuf</div>
-          <div class="mt">Surah 12 · verse 4 of 111</div>
-          <div class="bar"><i></i></div>
-          <div class="cta">
-            <span class="btn">Continue reading</span>
-            <span class="btn ghost"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </div>
-        </div>
-
-        <!-- 2 AYAH -->
-        <div class="card"><div class="sec ayah">
-          <span class="eyebrow">✦&nbsp; AYAH OF THE DAY &nbsp;✦</span>
-          <div class="ayah-ar">لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا</div>
-          <div class="rule"></div>
-          <div class="ayah-tr">“Allah does not burden a soul beyond that it can bear.”</div>
-          <div class="ayah-it">Whatever you are going through, Allah knows you can handle it.</div>
-          <div class="ayah-rf">Surah Al-Baqarah · 2:286</div>
-        </div></div>
-
-        <!-- 3 PRAYER -->
+        <!-- 1 calendar + prayer -->
         <div class="card">
-          <div class="pstrip">
-            <span class="d">PRAYER TIMES</span>
-            <span class="loc">📍 Dubai</span>
+          <div class="cal">
+            <div>
+              <div class="eyebrow">ISLAMIC DATE</div>
+              <div class="hday">18</div>
+              <div class="hmon">Jumada al-Thani</div>
+              <div class="hyr">1448 AH</div>
+            </div>
+            <div>
+              <div class="ar-num">١٨</div>
+              <div class="ar-mon">جُمَادَى الثَّانِيَة</div>
+              <div class="greg">Sun, Nov 29</div>
+            </div>
           </div>
           <div class="pbody">
-            <div class="next"><span class="dot"></span>Next: <b>Fajr</b> in <b>8h 7m 23s</b></div>
+            <div class="prow"><span class="eyebrow">PRAYER TIMES</span><span class="loc">📍 Dubai</span></div>
             <div class="grid5">
               <div class="pcell"><div class="p1">Fajr</div><div class="p2">5:24</div><div class="p3">4 rak.</div></div>
               <div class="pcell"><div class="p1">Dhuhr</div><div class="p2">12:10</div><div class="p3">10 rak.</div></div>
@@ -237,10 +229,11 @@
               <div class="pcell on"><div class="p1">Isha</div><div class="p2">6:50</div><div class="p3">13 rak.</div></div>
             </div>
             <div class="hint">✦ Tap a prayer to see full rakah breakdown ✦</div>
+            <div class="next"><span class="dot"></span>Next: <b>Fajr</b> in <b>8h 7m 23s</b></div>
           </div>
         </div>
 
-        <!-- 4 QUICK ACTIONS (5, Salah removed) -->
+        <!-- 2 quick actions — all six kept -->
         <div class="qa">
           <div class="qa-tile"><div class="qa-strip"></div><div class="qa-in">
             <div class="qa-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm3.5 6.5-2 5-5 2 2-5 5-2z"/></svg></div>
@@ -251,37 +244,69 @@
           <div class="qa-tile"><div class="qa-strip"></div><div class="qa-in">
             <div class="qa-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h8v14H3zm10 0h8v14h-8z"/></svg></div>
             <div class="qa-l">Hifz</div><div class="qa-s">Memorize Surahs</div></div></div>
-          <div class="qa-tile"><div class="qa-strip"></div><div class="qa-in">
-            <div class="qa-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg></div>
-            <div class="qa-l">99 Names</div><div class="qa-s">Asma ul Husna</div></div></div>
+          <div class="qa-tile soon"><div class="qa-strip"></div><div class="qa-in">
+            <div class="qa-ic"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><path d="M7 22l3-9 2 3 2-3 3 9zM5 9h14v2H5z"/></svg></div>
+            <div class="qa-l">Salah</div><div class="qa-s">Coming soon</div></div></div>
         </div>
 
-        <!-- 5 YOUR SURAHS -->
+        <!-- 3 continue reading -->
         <div class="card"><div class="sec">
-          <div class="srow"><span class="sectitle" style="margin:0">YOUR SURAHS</span><span class="seeall">See all</span></div>
-          <div class="pop">
-            <div class="ptile"><div><div class="n1">Surah 12</div><div class="n2">Yusuf</div><div class="n3">verse 4 of 111</div></div><div class="ar">يوسف</div></div>
-            <div class="ptile"><div><div class="n1">Surah 1</div><div class="n2">Al-Fatihah</div><div class="n3">finished</div></div><div class="ar">الفاتحة</div></div>
-            <div class="ptile"><div><div class="n1">Surah 36</div><div class="n2">Ya-Sin</div><div class="n3">verse 12 of 83</div></div><div class="ar">يس</div></div>
-            <div class="ptile"><div><div class="n1">Surah 67</div><div class="n2">Al-Mulk</div><div class="n3">finished</div></div><div class="ar">الملك</div></div>
+          <span class="sectitle">CONTINUE READING</span>
+          <div class="cont">
+            <div class="cbar"></div>
+            <div class="cicon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v16H4zm9 0h7v16h-7z"/></svg></div>
+            <div class="cmain">
+              <div class="nm">Al-Fatihah</div>
+              <div class="mt">Surah 1 · 7 verses</div>
+            </div>
+            <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></span>
+          </div>
+          <div class="bar"><i></i></div>
+          <div class="crow">
+            <span class="pct">34% through the surah</span>
+            <span class="streak">✦ 5-day streak</span>
           </div>
         </div></div>
 
-        <!-- 6 BOOKS -->
+        <!-- 4 ayah -->
+        <div class="card"><div class="sec ayah">
+          <span class="eyebrow">✦&nbsp; AYAH OF THE DAY &nbsp;✦</span>
+          <div class="ayah-ar">لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا</div>
+          <div class="rule"></div>
+          <div class="ayah-tr">“Allah does not burden a soul beyond that it can bear.”</div>
+          <div class="ayah-it">Whatever you are going through, Allah knows you can handle it.</div>
+          <div class="ayah-rf">Surah Al-Baqarah · 2:286</div>
+        </div></div>
+
+        <!-- 5 books -->
         <div class="card"><div class="sec">
           <div class="srow"><span class="sectitle" style="margin:0">ISLAMIC BOOKS</span><span class="seeall">See all</span></div>
           <div class="chips"><span class="chip on">All</span><span class="chip">Hadith</span><span class="chip">Seerah</span></div>
           <div class="books">
             <div class="bk"><div class="cov" style="background:#13412c">ب</div><div class="mt">
-              <div class="t">Sahih Al-Bukhari</div><div class="a">Imam Bukhari</div><div class="dl">Download to read</div></div></div>
+              <div class="t">Sahih Al-Bukhari</div><div class="a">Imam Bukhari</div>
+              <div class="dl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 16l-5-5h3V4h4v7h3zM5 18h14v2H5z"/></svg>Download</div></div></div>
             <div class="bk"><div class="cov" style="background:#2e1e0c">م</div><div class="mt">
-              <div class="t">Sahih Muslim</div><div class="a">Imam Muslim</div><div class="dl">Download to read</div></div></div>
+              <div class="t">Sahih Muslim</div><div class="a">Imam Muslim</div>
+              <div class="dl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 16l-5-5h3V4h4v7h3zM5 18h14v2H5z"/></svg>Download</div></div></div>
             <div class="bk"><div class="cov" style="background:#1b2c47">ر</div><div class="mt">
-              <div class="t">The Sealed Nectar</div><div class="a">Safi-ur-Rahman</div><div class="dl">Download to read</div></div></div>
+              <div class="t">The Sealed Nectar</div><div class="a">Safi-ur-Rahman</div>
+              <div class="dl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 16l-5-5h3V4h4v7h3zM5 18h14v2H5z"/></svg>Download</div></div></div>
           </div>
         </div></div>
 
-        <!-- 7 PROGRESS -->
+        <!-- 6 popular surahs — same four -->
+        <div class="card"><div class="sec">
+          <span class="sectitle">POPULAR SURAHS</span>
+          <div class="pop">
+            <div class="ptile"><div><div class="n1">SURAH 1</div><div class="n2">Al-Fatihah</div><div class="n3">7 verses</div></div><div class="ar">الفاتحة</div></div>
+            <div class="ptile"><div><div class="n1">SURAH 36</div><div class="n2">Ya-Sin</div><div class="n3">83 verses</div></div><div class="ar">يس</div></div>
+            <div class="ptile"><div><div class="n1">SURAH 55</div><div class="n2">Ar-Rahman</div><div class="n3">78 verses</div></div><div class="ar">الرحمن</div></div>
+            <div class="ptile"><div><div class="n1">SURAH 67</div><div class="n2">Al-Mulk</div><div class="n3">30 verses</div></div><div class="ar">الملك</div></div>
+          </div>
+        </div></div>
+
+        <!-- 7 progress -->
         <div class="card"><div class="sec">
           <span class="sectitle">YOUR PROGRESS</span>
           <div class="stats">
@@ -292,7 +317,6 @@
         </div></div>
       </div>
 
-      <!-- bottom nav (missing from my last attempt) -->
       <div class="nav">
         <div class="nv on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10v11h6v-6h6v6h6V10z"/></svg>Home</div>
         <div class="nv"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v16H4zm9 0h7v16h-7z"/></svg>Quran</div>
@@ -300,53 +324,68 @@
       </div>
     </div>
 
-    <!-- notes -->
     <div class="notes">
-      <h2>What changed, and why</h2>
+      <h2>Seven visual changes</h2>
 
       <div class="n">
-        <b><span class="pin">1</span>Continue reading becomes the hero</b>
-        <span>It takes the gold gradient the calendar had, and is now the first thing under the
-        greeting. Gains a progress bar through the surah and the day streak as a chip — the streak
-        belongs next to the act it rewards, not at the bottom of the scroll.</span>
+        <b>A · Section headings stop receding</b>
+        <span>Today they are 7–8px grey with wide tracking, so “ISLAMIC BOOKS”, “POPULAR SURAHS”
+        and “YOUR PROGRESS” are the faintest text on screen while being the thing that tells you
+        where you are. Darker, heavier, tighter, with a small gold tick.</span>
+        <div class="ba">
+          <div><div class="cap">NOW</div><div class="in">
+            <span style="font-family:system-ui;font-size:8px;letter-spacing:2.5px;color:#9A8060">POPULAR SURAHS</span></div></div>
+          <div><div class="cap">AFTER</div><div class="in">
+            <span style="font-family:system-ui;font-size:11.5px;letter-spacing:.8px;font-weight:800;color:#2A1E0E;
+              display:inline-flex;align-items:center;gap:7px">
+              <i style="width:3px;height:12px;border-radius:2px;background:#CBA830;display:inline-block"></i>POPULAR SURAHS</span></div></div>
+        </div>
       </div>
 
       <div class="n">
-        <b><span class="pin">2</span>The date moves into the header</b>
-        <span>A slim line — <b>١٨ Jumada al-Thani 1448 · Sun, Nov 29</b> — keeps the Islamic date
-        visible at the top without a whole card. That is what frees the first card for reading.</span>
+        <b>B · The live prayer is unmistakable</b>
+        <span>The current prayer already has a gold border; it gains a soft ring and a small
+        <b>NOW</b> tab, so a glance from across the room lands on it.</span>
       </div>
 
       <div class="n">
-        <b><span class="pin">3</span>Prayer keeps everything, one scroll down</b>
-        <span>Nothing is lost: the countdown, the five times, the rakah counts and the tap-for-breakdown
-        hint all stay. It sits third, so it is still a glance away — and the reminder notification is
-        untouched, which is where prayer actually reaches the user.</span>
+        <b>C · The gold strip on the shortcut tiles reads as gold</b>
+        <span>At 3px and 30–60% opacity it is nearly invisible on a warm background. Now 4px at
+        full strength, and the icon circle gains a faint gold edge so the tiles feel deliberate.</span>
       </div>
 
       <div class="n">
-        <b><span class="pin">4</span>Only one gold card</b>
-        <span>Today the calendar and the ayah are both gold gradients. With reading as the hero,
-        the ayah goes white so a single card leads the eye.</span>
+        <b>D · Continue reading gains a progress bar</b>
+        <span>Same card, same place. The bar and <b>34% through the surah</b> show where you
+        stopped, and the streak sits next to the act that earns it. Today the card has one line of
+        metadata and a lot of empty space.</span>
       </div>
 
       <div class="n">
-        <b><span class="pin">5</span>“Popular” becomes “Your surahs”</b>
-        <span>Driven by <code>readSurahs</code> / <code>lastSurahNumber</code>, which
-        <code>AppState</code> already stores, with the verse you reached on each. A brand-new reader
-        has no history, so it falls back to the present hard-coded four.</span>
+        <b>E · The gold cards become readable</b>
+        <span>The reflection and reference lines on the ayah card are light brown on gold —
+        the weakest contrast on the screen. Darkened to <b>#4a3a14</b>; the gradient is untouched.</span>
       </div>
 
       <div class="n">
-        <b><span class="pin">6</span>Salah tile removed</b>
-        <span>Five shortcuts, not six. A tile whose only behaviour is a “coming soon” snackbar
-        costs more trust than the space is worth; it comes back when the feature does.</span>
+        <b>F · “Download to read” looks like a button</b>
+        <span>Grey on pale grey currently reads as disabled, on three cards at once. Gold outline,
+        gold text, a download glyph — it now invites the tap it needs.</span>
+      </div>
+
+      <div class="n">
+        <b>G · Surah tiles sit on a common baseline</b>
+        <span>The Arabic drifts vertically between tiles today, because tile height follows the
+        text. A minimum height and centred Arabic line the four up.</span>
       </div>
 
       <div class="n keep">
-        <b>Deliberately unchanged</b>
-        <span>Header and sponsor pill, the gradients, the book covers and filter chips, the bottom
-        bar, and every prayer-card detail. This is a reordering, not a restyle.</span>
+        <b>Not touched</b>
+        <span>Order, positions, the prayer card's contents, all six shortcuts including
+        <b>Salah / Coming soon</b>, the four hard-coded popular surahs, the gradients, the covers,
+        the header and the bottom bar. The two non-visual ideas from before — dropping the dead
+        Salah tile and making “popular” into the reader's own surahs — are set aside, not
+        forgotten.</span>
       </div>
     </div>
   </div>
