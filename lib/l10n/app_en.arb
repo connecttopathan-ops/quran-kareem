@@ -2603,5 +2603,9 @@
   "hifzLoopMoreRepeats": "More repeats",
   "@hifzLoopMoreRepeats": {
     "description": "Screen-reader label and long-press tooltip for the plus button that raises how many times each verse is repeated while memorising. Never shown as visible text."
+  },
+  "ayahOfTheDayCopy": "Copy ayah of the day",
+  "@ayahOfTheDayCopy": {
+    "description": "Screen-reader label and long-press tooltip for the copy button on the home screen's ayah of the day card, which puts the verse, its meaning and its reference on the clipboard to share. Never shown as visible text."
   }
 }

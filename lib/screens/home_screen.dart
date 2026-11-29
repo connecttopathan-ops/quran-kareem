@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 // `hide TextDirection`: intl exports its own TextDirection, which collides
 // with Flutter's and breaks the release build. This file uses Flutter's.
 import 'package:intl/intl.dart' hide TextDirection;
@@ -1694,9 +1695,37 @@ class _DailyAyah extends StatelessWidget {
     return curatedAyahs[dayOfYear % curatedAyahs.length];
   }
 
+  /// The ayah as shareable plain text: scripture, meaning, reference. The
+  /// card's reflection line is left out on purpose — it is the app's own
+  /// words, not the Qur'an's, and this text goes out to other people.
+  void _copy(BuildContext context, CuratedAyah ayah) {
+    final lang = Localizations.localeOf(context).languageCode;
+    final text = '${ayah.arabic}\n\n${ayah.translation(lang)}\n\n'
+        '${L.of(context).ayahReference(ayah.surahName, ayah.surah, ayah.ayah)}';
+    Clipboard.setData(ClipboardData(text: text));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(L.of(context).verseCopied),
+        backgroundColor: AppColors.goldDark,
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        duration: const Duration(seconds: 2),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final ayah = _todaysAyah;
+    return GestureDetector(
+      // Long-press the card itself as well, which is where a reader's thumb
+      // already is when they decide they want to send it to someone.
+      onLongPress: () => _copy(context, ayah),
+      child: _card(context, ayah),
+    );
+  }
+
+  Widget _card(BuildContext context, CuratedAyah ayah) {
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 13),
       decoration: BoxDecoration(
@@ -1711,11 +1740,38 @@ class _DailyAyah extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         // The ✦ ornaments stay in code: they are decoration, not copy, so
         // the existing `ayahOfTheDay` string is reused as-is.
-        Text('✦  ${L.of(context).ayahOfTheDay.toUpperCase()}  ✦',
-            style: TextStyle(fontSize: 7, letterSpacing: 2,
-                color: context.isDark ? AppColors.goldDim : AppColors.goldDark,
-                fontFamily: 'sans-serif')),
-        const SizedBox(height: 8),
+        Row(children: [
+          Expanded(
+            child: Text('✦  ${L.of(context).ayahOfTheDay.toUpperCase()}  ✦',
+                style: TextStyle(fontSize: 7, letterSpacing: 2,
+                    color: context.isDark ? AppColors.goldDim : AppColors.goldDark,
+                    fontFamily: 'sans-serif')),
+          ),
+          Semantics(
+            button: true,
+            label: L.of(context).ayahOfTheDayCopy,
+            onTap: () => _copy(context, ayah),
+            excludeSemantics: true,
+            child: Tooltip(
+              message: L.of(context).ayahOfTheDayCopy,
+              child: GestureDetector(
+                onTap: () => _copy(context, ayah),
+                behavior: HitTestBehavior.opaque,
+                child: Container(
+                  constraints:
+                      const BoxConstraints(minWidth: 36, minHeight: 36),
+                  alignment: Alignment.center,
+                  child: QIcon.copy(
+                      size: 15,
+                      color: context.isDark
+                          ? AppColors.goldDim
+                          : AppColors.goldDark),
+                ),
+              ),
+            ),
+          ),
+        ]),
+        const SizedBox(height: 2),
         Text(ayah.arabic,
             textDirection: TextDirection.rtl,
             textAlign: TextAlign.right,
