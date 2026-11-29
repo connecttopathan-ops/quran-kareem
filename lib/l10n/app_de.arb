@@ -493,5 +493,10 @@
   "verseCopyArabic": "Arabisch kopieren",
   "verseCopyTranslation": "Übersetzung kopieren",
   "verseCopied": "Vers in die Zwischenablage kopiert",
-  "verseMoreActions": "Weitere Aktionen für Vers {verse}"
+  "verseMoreActions": "Weitere Aktionen für Vers {verse}",
+  "hifzLoopPreviousVerse": "Vorheriger Vers",
+  "hifzLoopReplayVerse": "Vers wiederholen",
+  "hifzLoopNextVerse": "Nächster Vers",
+  "hifzLoopFewerRepeats": "Weniger Wiederholungen",
+  "hifzLoopMoreRepeats": "Mehr Wiederholungen"
 }

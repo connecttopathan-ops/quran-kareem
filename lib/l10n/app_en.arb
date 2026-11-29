@@ -2583,5 +2583,25 @@
         "example": "4"
       }
     }
+  },
+  "hifzLoopPreviousVerse": "Previous verse",
+  "@hifzLoopPreviousVerse": {
+    "description": "Screen-reader label and long-press tooltip for the button that moves back to the previous verse while memorising. Never shown as visible text."
+  },
+  "hifzLoopReplayVerse": "Replay verse",
+  "@hifzLoopReplayVerse": {
+    "description": "Screen-reader label and long-press tooltip for the button that restarts the current verse's recitation from the beginning while memorising. Never shown as visible text."
+  },
+  "hifzLoopNextVerse": "Next verse",
+  "@hifzLoopNextVerse": {
+    "description": "Screen-reader label and long-press tooltip for the button that moves on to the next verse while memorising. Never shown as visible text."
+  },
+  "hifzLoopFewerRepeats": "Fewer repeats",
+  "@hifzLoopFewerRepeats": {
+    "description": "Screen-reader label and long-press tooltip for the minus button that lowers how many times each verse is repeated while memorising. Never shown as visible text."
+  },
+  "hifzLoopMoreRepeats": "More repeats",
+  "@hifzLoopMoreRepeats": {
+    "description": "Screen-reader label and long-press tooltip for the plus button that raises how many times each verse is repeated while memorising. Never shown as visible text."
   }
 }

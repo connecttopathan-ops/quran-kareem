@@ -706,14 +706,19 @@ class _HifzLoopScreenState extends State<HifzLoopScreen>
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
+                        // Dark on gold, not white: white on #CBA830 is a
+                        // 2.29:1 contrast ratio and the secondary line was
+                        // 1.47:1, well under the 4.5:1 floor. Dark text on the
+                        // same gold is 7.13:1.
                         Text(L.of(context).hifzLoopTooltipMark,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(color: Colors.white, fontSize: 12,
+                          style: const TextStyle(color: AppColors.deepText, fontSize: 12,
                             fontWeight: FontWeight.w600, fontFamily: 'sans-serif', height: 1.4),
                         ),
                         const SizedBox(height: 4),
                         Text(L.of(context).hifzLoopTapToContinue,
-                          style: const TextStyle(color: Colors.white70, fontSize: 10, fontFamily: 'sans-serif'),
+                          style: TextStyle(color: AppColors.deepText.withOpacity(0.75),
+                            fontSize: 10, fontFamily: 'sans-serif'),
                         ),
                       ],
                     ),
@@ -763,12 +768,13 @@ class _HifzLoopScreenState extends State<HifzLoopScreen>
                       children: [
                         Text(L.of(context).hifzLoopTooltipRepeats,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(color: Colors.white, fontSize: 12,
+                          style: const TextStyle(color: AppColors.deepText, fontSize: 12,
                             fontWeight: FontWeight.w600, fontFamily: 'sans-serif', height: 1.4),
                         ),
                         const SizedBox(height: 4),
                         Text(L.of(context).hifzLoopTapToDismiss,
-                          style: const TextStyle(color: Colors.white70, fontSize: 10, fontFamily: 'sans-serif'),
+                          style: TextStyle(color: AppColors.deepText.withOpacity(0.75),
+                            fontSize: 10, fontFamily: 'sans-serif'),
                         ),
                       ],
                     ),
@@ -989,7 +995,7 @@ class _HifzLoopScreenState extends State<HifzLoopScreen>
                     const Spacer(),
                     Row(
                       children: [
-                        _iconBtn(Icons.remove, () {
+                        _iconBtn(Icons.remove, L.of(context).hifzLoopFewerRepeats, () {
                           if (_loopsPerVerse > 1) {
                             setState(() => _loopsPerVerse--);
                             _savePrefs();
@@ -1008,7 +1014,7 @@ class _HifzLoopScreenState extends State<HifzLoopScreen>
                             ),
                           ),
                         ),
-                        _iconBtn(Icons.add, () {
+                        _iconBtn(Icons.add, L.of(context).hifzLoopMoreRepeats, () {
                           if (_loopsPerVerse < 10) {
                             setState(() => _loopsPerVerse++);
                             _savePrefs();
@@ -1110,12 +1116,26 @@ class _HifzLoopScreenState extends State<HifzLoopScreen>
     );
   }
 
-  Widget _iconBtn(IconData icon, VoidCallback onTap) {
-    return GestureDetector(
+  /// A stepper button in the settings panel. The icon stays 18; only the box
+  /// around it grows, because 4px of padding left a 26x26 target, well under
+  /// the 48x48 Material minimum, and the button carried no label of any kind.
+  Widget _iconBtn(IconData icon, String label, VoidCallback onTap) {
+    return Semantics(
+      button: true,
+      label: label,
       onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(4),
-        child: Icon(icon, size: 18, color: context.textDim),
+      excludeSemantics: true,
+      child: Tooltip(
+        message: label,
+        child: GestureDetector(
+          onTap: onTap,
+          behavior: HitTestBehavior.opaque,
+          child: Container(
+            constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+            alignment: Alignment.center,
+            child: Icon(icon, size: 18, color: context.textDim),
+          ),
+        ),
       ),
     );
   }
@@ -1375,6 +1395,7 @@ class _HifzLoopScreenState extends State<HifzLoopScreen>
               _controlBtn(
                 icon: Icons.skip_previous_rounded,
                 size: 32,
+                label: L.of(context).hifzLoopPreviousVerse,
                 color: _currentVerse > 1 ? context.textDim : context.border,
                 onTap: _currentVerse > 1
                     ? () async {
@@ -1388,6 +1409,7 @@ class _HifzLoopScreenState extends State<HifzLoopScreen>
               _controlBtn(
                 icon: Icons.replay_rounded,
                 size: 28,
+                label: L.of(context).hifzLoopReplayVerse,
                 color: context.textDim,
                 onTap: () async {
                   setState(() => _loopCount = 0);
@@ -1462,6 +1484,7 @@ class _HifzLoopScreenState extends State<HifzLoopScreen>
               _controlBtn(
                 icon: Icons.skip_next_rounded,
                 size: 32,
+                label: L.of(context).hifzLoopNextVerse,
                 color: _currentVerse < _totalVerses
                     ? context.textDim
                     : context.border,
@@ -1510,15 +1533,33 @@ class _HifzLoopScreenState extends State<HifzLoopScreen>
     );
   }
 
+  /// A transport control. These were a bare [Icon] inside a [GestureDetector],
+  /// so the tap target was exactly the glyph — 28px for replay — and none of
+  /// them announced itself to a screen reader or offered a tooltip.
   Widget _controlBtn({
     required IconData icon,
     required double size,
     required Color color,
+    required String label,
     VoidCallback? onTap,
   }) {
-    return GestureDetector(
+    final button = GestureDetector(
       onTap: onTap,
-      child: Icon(icon, size: size, color: color),
+      behavior: HitTestBehavior.opaque,
+      child: Padding(
+        padding: const EdgeInsets.all(8),
+        child: Icon(icon, size: size, color: color),
+      ),
+    );
+    // A disabled control is not announced as a button and gets no tooltip:
+    // there is nothing to press.
+    if (onTap == null) return button;
+    return Semantics(
+      button: true,
+      label: label,
+      onTap: onTap,
+      excludeSemantics: true,
+      child: Tooltip(message: label, child: button),
     );
   }
 }

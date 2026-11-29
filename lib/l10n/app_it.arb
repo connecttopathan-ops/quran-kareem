@@ -493,5 +493,10 @@
   "verseCopyArabic": "Copia l'arabo",
   "verseCopyTranslation": "Copia la traduzione",
   "verseCopied": "Versetto copiato negli appunti",
-  "verseMoreActions": "Altre azioni per il versetto {verse}"
+  "verseMoreActions": "Altre azioni per il versetto {verse}",
+  "hifzLoopPreviousVerse": "Versetto precedente",
+  "hifzLoopReplayVerse": "Riascolta il versetto",
+  "hifzLoopNextVerse": "Versetto successivo",
+  "hifzLoopFewerRepeats": "Meno ripetizioni",
+  "hifzLoopMoreRepeats": "Più ripetizioni"
 }
