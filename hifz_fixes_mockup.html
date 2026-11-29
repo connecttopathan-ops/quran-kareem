@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hifz fixes — before and after</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --warm-bg:#F9F3E8; --surface:#FFFFFF; --surface2:#F0E8D4;
+    --border:#D4C090; --text:#1A1208; --text-dim:#9A8060;
+    --gold:#CBA830; --gold-dark:#8B6914; --deep:#2A1E08;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:26px 18px 46px;background:#E6DCC8;color:var(--text);
+    font-family:"Noto Serif",Georgia,serif;-webkit-font-smoothing:antialiased}
+  .page{max-width:1150px;margin:0 auto}
+  h1{font-size:20px;margin:0 0 5px}
+  .lede{font-family:system-ui,sans-serif;font-size:13px;color:#6b5a42;margin:0 0 4px;line-height:1.65;max-width:88ch}
+  .lede b{color:#3b2f16}
+  .warn{font-family:system-ui,sans-serif;font-size:12px;color:#7a4a18;background:#fdf0d8;
+    border:1px solid #e0b870;border-radius:9px;padding:9px 12px;margin:14px 0 0;line-height:1.6;max-width:88ch}
+  .warn code{background:#f3e2c2;border-radius:4px;padding:1px 5px;font-size:11px}
+
+  h2{font-size:15px;margin:34px 0 3px;font-family:system-ui,sans-serif}
+  .sub{font-family:system-ui,sans-serif;font-size:12.5px;color:#6b5a42;margin:0 0 14px;line-height:1.6;max-width:88ch}
+  .sub code{background:#ded2b8;border-radius:4px;padding:1px 5px;font-size:11.5px;color:#3b2f16}
+
+  .pair{display:flex;gap:18px;flex-wrap:wrap}
+  .side{flex:1 1 340px;min-width:340px;max-width:480px}
+  .tag{font-family:system-ui,sans-serif;font-size:10px;letter-spacing:1.6px;font-weight:800;
+    margin:0 0 7px;text-transform:uppercase}
+  .tag.bad{color:#a33} .tag.good{color:#1f7a46}
+  /* No overflow:hidden anywhere — the size labels and the long-press chip sit
+     outside their rows on purpose. */
+  .frame{background:var(--warm-bg);border:1px solid var(--border);border-radius:16px;
+    box-shadow:0 4px 14px rgba(0,0,0,.12)}
+  .note{font-family:system-ui,sans-serif;font-size:11.5px;color:#6b5a42;line-height:1.6;margin:9px 2px 0}
+  .note b{color:#2A1E0E}
+  .note code{background:#ded2b8;border-radius:4px;padding:1px 4px;font-size:11px;color:#3b2f16}
+
+  svg{display:block}
+
+  /* ── tooltip bubble ── */
+  .ttwrap{padding:22px 16px 18px;display:flex;flex-direction:column;align-items:flex-end}
+  .bubble{background:var(--gold);border-radius:12px;padding:10px 14px;text-align:center;
+    box-shadow:0 3px 8px rgba(0,0,0,.22);max-width:250px}
+  .bubble .l1{font-family:system-ui,sans-serif;font-size:12px;font-weight:600;line-height:1.4}
+  .bubble .l2{font-family:system-ui,sans-serif;font-size:10px;margin-top:4px}
+  .bad .bubble .l1{color:#fff}  .bad .bubble .l2{color:rgba(255,255,255,.7)}
+  .good .bubble .l1{color:var(--deep)} .good .bubble .l2{color:rgba(42,30,8,.75)}
+  .arrow{width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;
+    border-top:12px solid var(--gold);margin-right:28px}
+  .star{display:flex;justify-content:flex-end;padding:5px 22px 0}
+  .ratio{display:inline-block;font-family:system-ui,sans-serif;font-size:10px;font-weight:700;
+    border-radius:20px;padding:2px 9px;margin-top:9px}
+  .ratio.r-bad{background:#f8d7da;color:#8a1f2a;border:1px solid #e3a0a8}
+  .ratio.r-good{background:#d6f0e0;color:#135c34;border:1px solid #8fcfa9}
+
+  /* ── control row ── */
+  .ctrls{background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    margin:34px 10px 30px;padding:14px 14px;
+    display:flex;align-items:center;justify-content:space-between}
+  .hit{display:grid;place-items:center;position:relative;flex:none}
+  .hit::before{content:"";position:absolute;inset:0;border:1.5px dashed #c0392b;border-radius:7px}
+  .hit.ok::before{border-color:#1f7a46}
+  .play{width:64px;height:64px;border-radius:50%;background:var(--gold);display:grid;place-items:center;
+    box-shadow:0 4px 12px rgba(203,168,48,.35);flex:none}
+  .mark{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none}
+  .mark span{font-family:system-ui,sans-serif;font-size:9px;color:var(--text-dim)}
+  .px{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);
+    font-family:system-ui,sans-serif;font-size:9.5px;font-weight:700;white-space:nowrap}
+  .px.b{color:#c0392b} .px.g{color:#1f7a46}
+
+  /* ── settings row ── */
+  .setrow{background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    margin:34px 10px 30px;padding:11px 16px;display:flex;align-items:center;gap:10px}
+  .lbl{font-family:system-ui,sans-serif;font-size:13px;color:var(--text);flex:1}
+  .stepper{display:flex;align-items:center;gap:2px}
+  .val{width:34px;text-align:center;font-family:system-ui,sans-serif;font-size:14px;
+    font-weight:700;color:var(--gold)}
+
+  .lp{position:relative}
+  .lpchip{position:absolute;top:-25px;left:50%;transform:translateX(-50%);
+    background:#3b2f16;color:#fff;font-family:system-ui,sans-serif;font-size:9.5px;
+    padding:3px 7px;border-radius:5px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:3}
+
+  .legend{margin-top:34px;background:#fff;border:1px solid var(--border);border-radius:12px;
+    padding:15px 17px;font-family:system-ui,sans-serif}
+  .legend h3{font-size:13.5px;margin:0 0 9px}
+  .legend p{font-size:12.5px;color:#6b5a42;line-height:1.7;margin:0 0 8px}
+  .legend b{color:#2A1E0E}
+  .key{font-family:system-ui,sans-serif;font-size:11.5px;color:#6b5a42;margin:10px 2px 0}
+  .sw{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:-1px;margin-right:4px}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Hifz mode — what changed</h1>
+  <p class="lede">
+    Drawn from <b>hifz_loop_screen.dart</b>, showing only the parts I touched — not a
+    reproduction of the whole screen. Light theme. The dashed boxes are the
+    <b>tap targets</b>, invisible in the real app; the glyphs inside them are at the real sizes
+    from the code.
+  </p>
+
+  <!-- ─────────── 1. TOOLTIP ─────────── -->
+  <h2>1 · The walkthrough tooltip</h2>
+  <p class="sub">
+    Same bubble, same gold, same words, same position. Only the text colour changed — white to
+    the app's own <code>deepText</code>.
+  </p>
+  <div class="pair">
+    <div class="side bad">
+      <p class="tag bad">Before</p>
+      <div class="frame">
+        <div class="ttwrap">
+          <div class="bubble">
+            <div class="l1">Tap ★ to mark this verse memorized</div>
+            <div class="l2">Tap anywhere to continue</div>
+          </div>
+          <div class="arrow"></div>
+          <div class="star">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9A8060" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.86-4.25 4.14 1 5.86L12 16.9l-5.25 2.76 1-5.86L3.5 9.66l5.9-.86z"/></svg>
+          </div>
+        </div>
+      </div>
+      <p class="note">
+        White on <b>#CBA830</b>. The instruction sits at <b>2.29:1</b>, the line under it at
+        <b>1.47:1</b> — the text explaining the screen was the least readable thing on it.
+        <br><span class="ratio r-bad">2.29:1 · fails AA (needs 4.5:1)</span>
+      </p>
+    </div>
+    <div class="side good">
+      <p class="tag good">After</p>
+      <div class="frame">
+        <div class="ttwrap">
+          <div class="bubble">
+            <div class="l1">Tap ★ to mark this verse memorized</div>
+            <div class="l2">Tap anywhere to continue</div>
+          </div>
+          <div class="arrow"></div>
+          <div class="star">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9A8060" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.86-4.25 4.14 1 5.86L12 16.9l-5.25 2.76 1-5.86L3.5 9.66l5.9-.86z"/></svg>
+          </div>
+        </div>
+      </div>
+      <p class="note">
+        Dark text on the same gold. Nothing about the bubble's colour, size or position moved.
+        <br><span class="ratio r-good">7.13:1 · passes AA and AAA</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ─────────── 2. CONTROLS ─────────── -->
+  <h2>2 · The transport controls</h2>
+  <p class="sub">
+    The glyphs are <b>exactly the same size</b> — 32, 28, 32. Only the box around each one grew,
+    and each gained a label used for both the screen reader and a long-press tooltip.
+  </p>
+  <div class="pair">
+    <div class="side">
+      <p class="tag bad">Before</p>
+      <div class="frame">
+        <div class="ctrls">
+          <div class="hit" style="width:32px;height:32px">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="#9A8060"><path d="M7 6h2.2v12H7zm3.5 6L18.5 6v12z"/></svg>
+            <span class="px b">32×32</span>
+          </div>
+          <div class="hit" style="width:28px;height:28px">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9A8060" stroke-width="2.1" stroke-linecap="round"><path d="M3.5 12a8.5 8.5 0 1 1 2.8 6.3"/><path d="M3 5.5V12h6.5"/></svg>
+            <span class="px b">28×28</span>
+          </div>
+          <div class="play">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.2v13.6L19 12z"/></svg>
+          </div>
+          <div class="mark">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9A8060" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.86-4.25 4.14 1 5.86L12 16.9l-5.25 2.76 1-5.86L3.5 9.66l5.9-.86z"/></svg>
+            <span>Mark</span>
+          </div>
+          <div class="hit" style="width:32px;height:32px">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="#9A8060"><path d="M17 6h-2.2v12H17zM13.5 12L5.5 6v12z"/></svg>
+            <span class="px b">32×32</span>
+          </div>
+        </div>
+      </div>
+      <p class="note">
+        A bare <code>Icon</code> inside a <code>GestureDetector</code>: the tap target was the
+        glyph itself. All three sit under the 48px minimum, and none announced itself to a
+        screen reader or offered a tooltip.
+      </p>
+    </div>
+    <div class="side">
+      <p class="tag good">After</p>
+      <div class="frame">
+        <div class="ctrls">
+          <div class="hit ok lp" style="width:48px;height:48px">
+            <span class="lpchip">Previous verse</span>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="#9A8060"><path d="M7 6h2.2v12H7zm3.5 6L18.5 6v12z"/></svg>
+            <span class="px g">48×48</span>
+          </div>
+          <div class="hit ok" style="width:44px;height:44px">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9A8060" stroke-width="2.1" stroke-linecap="round"><path d="M3.5 12a8.5 8.5 0 1 1 2.8 6.3"/><path d="M3 5.5V12h6.5"/></svg>
+            <span class="px g">44×44</span>
+          </div>
+          <div class="play">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.2v13.6L19 12z"/></svg>
+          </div>
+          <div class="mark">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9A8060" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.86-4.25 4.14 1 5.86L12 16.9l-5.25 2.76 1-5.86L3.5 9.66l5.9-.86z"/></svg>
+            <span>Mark</span>
+          </div>
+          <div class="hit ok" style="width:48px;height:48px">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="#9A8060"><path d="M17 6h-2.2v12H17zM13.5 12L5.5 6v12z"/></svg>
+            <span class="px g">48×48</span>
+          </div>
+        </div>
+      </div>
+      <p class="note">
+        8px of padding each side. The skips reach <b>48×48</b>; replay, drawn at 28, reaches
+        <b>44×44</b>. Long-press now names the button, as on the first one. A <b>disabled</b>
+        skip stays unannounced — there is nothing to press.
+      </p>
+    </div>
+  </div>
+
+  <!-- ─────────── 3. STEPPERS ─────────── -->
+  <h2>3 · The repeat steppers</h2>
+  <p class="sub">
+    The ones in the ⚙ panel that the second walkthrough tooltip points at. Worst of the three:
+    an 18px icon with 4px of padding.
+  </p>
+  <div class="pair">
+    <div class="side">
+      <p class="tag bad">Before</p>
+      <div class="frame">
+        <div class="setrow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A8060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          <span class="lbl">Repeats per verse</span>
+          <div class="stepper">
+            <div class="hit" style="width:26px;height:26px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A8060" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>
+              <span class="px b">26×26</span>
+            </div>
+            <div class="val">3×</div>
+            <div class="hit" style="width:26px;height:26px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A8060" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              <span class="px b">26×26</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note">26×26 — just over half the minimum, and unlabelled.</p>
+    </div>
+    <div class="side">
+      <p class="tag good">After</p>
+      <div class="frame">
+        <div class="setrow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A8060" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          <span class="lbl">Repeats per verse</span>
+          <div class="stepper">
+            <div class="hit ok lp" style="width:40px;height:40px">
+              <span class="lpchip">Fewer repeats</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A8060" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>
+              <span class="px g">40×40</span>
+            </div>
+            <div class="val">3×</div>
+            <div class="hit ok" style="width:40px;height:40px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A8060" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              <span class="px g">40×40</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note">
+        <b>40×40</b>, icon still 18. Stopped short of 48 on purpose: this row sits in a fixed
+        panel with two more like it, and 48 would add roughly 66px of height I cannot test
+        from here.
+      </p>
+    </div>
+  </div>
+
+  <div class="legend">
+    <h3>One thing I did not change, and probably should</h3>
+    <p>
+      The big gold play button is <b>white on that same #CBA830</b> — the identical 2.29:1 the
+      tooltip had. It is a large glyph, so the bar is 3:1 rather than 4.5:1, and it still misses.
+      I left it because you asked about the icons and the tooltip and this is neither, but it is
+      the same defect and a one-line change. Say the word.
+    </p>
+    <p>
+      The ★ <b>Mark</b> button needed nothing: it already carries a visible word — which is
+      exactly what the reader's tafsir and play buttons were given earlier.
+    </p>
+    <p class="key">
+      <span class="sw" style="background:#c0392b"></span>before tap target &nbsp;
+      <span class="sw" style="background:#1f7a46"></span>after tap target
+      &nbsp;— both invisible in the real app.
+    </p>
+  </div>
+
+  <p class="warn">
+    <b>Not verified on a device.</b> There is no Flutter toolchain in this container, so CI is the
+    only compile check and none of this has been run. The tap-target change grows three rows in
+    the ⚙ panel; the labels beside them are <code>Flexible</code> with ellipsis so they should
+    give way first, but that is reasoning from the code, not something I have watched happen.
+  </p>
+</div>
+</body>
+</html>
