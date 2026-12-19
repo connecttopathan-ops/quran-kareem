@@ -21,6 +21,11 @@ jobs:
           channel: 'stable'
           cache: true
       - run: flutter pub get
+      # Layout regressions only happen at layout time, so a build alone never
+      # catches them. Runs before the long asset downloads so a broken layout
+      # fails in about a minute rather than eight.
+      - name: Run widget tests
+        run: flutter test
       - name: Download ur-roman translation (Maududi Roman Urdu from fawazahmed0)
         run: python3 scripts/download_ur_roman.py
       - name: Download all 46 bundled translations (alquran.cloud)
